@@ -1,5 +1,7 @@
 # Christian Coloring Book
 
+**New to the project? Start with [docs/TEAM_ONBOARDING.md](docs/TEAM_ONBOARDING.md).**
+
 The code for the Christian Coloring Book (app/site), plus a pointer to where the artwork lives.
 
 ## Layout
