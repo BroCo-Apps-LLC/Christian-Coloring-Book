@@ -1,0 +1,22 @@
+# dependencies / build
+node_modules/
+dist/
+*.log
+.env*
+!env.example
+.vercel
+
+# artwork & large binaries live in OneDrive, not git
+artwork/**
+!artwork/README.md
+*.psd
+*.ai
+*.tif
+*.tiff
+*.indd
+*.zip
+
+# local scratch
+Claude outputs/
+.DS_Store
+Thumbs.db
