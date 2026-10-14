@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>Riverleaf Pro Forma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: a single reading column (report), widening to two-up figure grids on desktop; river-and-leaf palette from the brand's Psalm 1:3 idea */
+:root{
+  --bg:#f5f8f5; --surface:#ffffff; --ink:#14231d; --muted:#55645c; --faint:#8a978f; --line:#dbe4de; --tint:#e9f1ec;
+  --accent:#1c6a61; --leaf:#4b7a2a; --warn:#a15c00; --bad:#b4332f; --good:#2f7a3a;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6;
+  --band:rgba(28,106,97,.12);
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1613; --surface:#16201c; --ink:#e7eee9; --muted:#a6b4ac; --faint:#7b8a82; --line:#2a3832; --tint:#1c2924;
+  --accent:#62b5aa; --leaf:#8fbf6a; --warn:#e0a24a; --bad:#ef7b76; --good:#7cc489;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9;
+  --band:rgba(98,181,170,.14); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1613; --surface:#16201c; --ink:#e7eee9; --muted:#a6b4ac; --faint:#7b8a82; --line:#2a3832; --tint:#1c2924;
+  --accent:#62b5aa; --leaf:#8fbf6a; --warn:#e0a24a; --bad:#ef7b76; --good:#7cc489;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9;
+  --band:rgba(98,181,170,.14); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem)}
+h2{font-size:1.65rem}
+h3{font-size:1.15rem}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.top{padding-block:40px 28px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.9rem}
+.verse{font-family:var(--display);color:var(--accent);font-size:1.05rem}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;padding-block:14px;border-bottom:1px solid var(--line)}
+nav.toc a{text-decoration:none;color:var(--muted)} nav.toc a:hover{color:var(--accent)}
+section{padding-block:40px 8px;display:grid;gap:18px;scroll-margin-top:12px}
+.sechead{display:grid;gap:6px}
+.lede{font-size:1.08rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.kpi .v{font-family:var(--display);font-size:1.75rem;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cols>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0;align-content:start}
+.tablewrap.compact th,.tablewrap.compact td{padding:7px 8px;white-space:normal}
+.tablewrap.compact th:first-child,.tablewrap.compact td:first-child{min-width:0}
+.panel .cap{font-size:.86rem;color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+ul.plain li{max-width:70ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.9rem;border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface);font-weight:600}
+.seg button:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font-family:var(--body);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.line{height:3px;border-radius:2px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem;box-shadow:0 4px 18px rgba(0,0,0,.12);min-width:150px;z-index:5;font-variant-numeric:tabular-nums}
+.tip b{display:block;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}
+thead th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tint)}
+tr.sub td{color:var(--muted)} tr.sub td:first-child{padding-left:26px}
+tr.tot td{font-weight:700;border-top:1px solid var(--ink)}
+tr.grp td{font-weight:600;background:var(--tint);text-align:left}
+td.neg{color:var(--bad)}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--good)} .pill.wait{color:var(--warn)} .pill.open{color:var(--bad)}
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.stackbar div{min-width:2px}
+.costlist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;font-size:.9rem;align-items:center}
+.costlist .amt{text-align:right;font-variant-numeric:tabular-nums}
+.gantt{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:.88rem;min-width:620px}
+.gtrack{position:relative;height:24px;background:var(--tint);border-radius:5px}
+.gbar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--accent);opacity:.9}
+.gbar.ex{background:var(--faint)}
+.gnow{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
+.gscale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+.ws{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ws .panel{gap:8px}
+.ws h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ws p,.ws li{font-size:.93rem}
+.note{font-size:.88rem;color:var(--muted);max-width:80ch}
+.callout{border-left:3px solid var(--leaf);padding:4px 0 4px 14px;display:grid;gap:4px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+code{font-size:.85em;background:var(--tint);padding:1px 5px;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){.chart path.ln{transition:opacity .2s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">BroCo Apps LLC · Christian Coloring Books project · Team briefing</span>
+  <h1>Riverleaf Pro Forma &amp; Project Summary</h1>
+  <p class="verse">“He is like a tree planted by streams of water… whose leaf does not wither.” Psalm 1:3</p>
+  <div class="meta">
+    <span>Prepared 14 Oct 2026 for the project team</span>
+    <span>Sources: Charter v0.11, Unit Economics Model v5, WS1–WS7 files</span>
+    <span>Status: draft, prices not yet approved</span>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#summary">Executive summary</a><a href="#growth">Growth</a><a href="#pl">Pro forma P&amp;L</a><a href="#cash">Cash &amp; funding</a><a href="#unit">Unit economics</a><a href="#pricing">Pricing</a><a href="#market">Market</a><a href="#status">Workstreams</a><a href="#timeline">Timeline</a><a href="#decisions">Decisions &amp; risks</a><a href="#assumptions">Assumptions</a>
+</nav>
+
+<section id="summary">
+  <div class="sechead"><span class="eyebrow">Executive summary</span><h2>A monthly Bible-story coloring book that grows with the child</h2></div>
+  <p class="lede">Riverleaf mails each child a story-based coloring book every month, <b>personalized with the child's name</b> on the cover and a "This book belongs to…" page, with a QR code that opens a web app for narration, verses, lessons and parent tips. One story per month is written for seven age bands (2 to 21). Launch covers three bands (B, C, D: ages 4 to 11), in the US and in English, with the first books shipping in <b>April 2027</b>. Pricing is set so EBITDA lands between 18% and 22%.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>What the numbers say (Base case)</h3>
+      <ul class="plain" id="sumlist"></ul>
+    </div>
+    <div class="panel">
+      <h3>What makes it work</h3>
+      <ul class="plain">
+        <li><b>No direct competitor</b> combines a Bible-story coloring book, a QR-linked app, ages 2 to 21 and a church sponsor program. Christian boxes cost about $32–$43 a month and most stop at age 9 or 10.</li>
+        <li><b>Every book is personalized.</b> The child's name prints on the cover and on a "This book belongs to…" page. Lulu prints each book one at a time, so this adds no print cost; the name passes from checkout to the print order automatically. Bands that move to bulk printing use a name sticker or a blank name line instead.</li>
+        <li><b>One story, every band.</b> One research pass and one theological review each month feed every age band, so fixed costs stay flat as bands are added.</li>
+        <li><b>No inventory at launch.</b> Lulu prints and mails each book on demand at $12.04–$12.66 landed. Bands move to bulk printing at about 500 books a month.</li>
+        <li><b>Presale funds the build.</b> A founding-member presale at $275/year brings in $55k–$124k before the first book ships.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><p><b>Read this first:</b> the 18–22% EBITDA target is a steady-state rule. While Riverleaf is growing, spending to win new families pulls reported EBITDA below the range (Base FY1: <span id="fy1pct"></span>). Once growth slows, the model shows the business above 22%, and the pricing rules return that surplus to families through lower prices or added value. The P&amp;L shows this as a separate "range give-back" line.</p></div>
+</section>
+
+<section id="growth">
+  <div class="sechead"><span class="eyebrow">Growth</span><h2>Subscriber ramp, April 2027 to March 2030</h2>
+  <p>Active boxes per month (one box per child; siblings ship in the same parcel). The model reaches 18% EBITDA at about 850 subscribers at launch pricing.</p></div>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Scenario" id="seg"></div>
+    <span class="note">The scenario switch updates every chart and table below.</span>
+  </div>
+  <div class="panel">
+    <div class="legend" id="lg-ramp"></div>
+    <div class="chart" id="c-ramp"></div>
+    <p class="cap">Hover for monthly values. The dashed line marks the ~850 subscribers where EBITDA enters the 18–22% range at $25.99.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Monthly revenue by stream · <span class="scn"></span></h3>
+      <div class="legend" id="lg-rev"></div>
+      <div class="chart" id="c-rev"></div>
+      <p class="cap">Revenue after the range give-back. Print subscriptions are 80–85% of revenue in every year.</p>
+    </div>
+    <div class="panel">
+      <h3>Monthly EBITDA margin · <span class="scn"></span></h3>
+      <div class="legend"><span><i class="sw" style="background:var(--band);border:1px solid var(--accent)"></i>18–22% target range</span><span><i class="sw line" style="background:var(--s1)"></i>EBITDA %</span></div>
+      <div class="chart" id="c-margin"></div>
+      <p class="cap">Early months run at a loss while volume builds; launch losses are funded by the startup budget and presale, never by raising prices (pricing rule 3).</p>
+    </div>
+  </div>
+</section>
+
+<section id="pl">
+  <div class="sechead"><span class="eyebrow">Pro forma</span><h2>Annual P&amp;L · <span class="scn"></span> case</h2>
+  <p>Fiscal years run April to March so Year 1 begins with the first shipment. Accrual basis; founding-member presale revenue is recognized as books ship.</p></div>
+  <div class="tablewrap"><table id="t-pl"></table></div>
+  <h3>All three scenarios at a glance</h3>
+  <div class="tablewrap"><table id="t-scn"></table></div>
+</section>
+
+<section id="cash">
+  <div class="sechead"><span class="eyebrow">Cash &amp; funding</span><h2>Founder capital plus the founding-member presale</h2>
+  <p>Cumulative cash from the start of pre-launch spending in October 2026. Presale cash arrives in February and March 2027, but those families are owed 12 books each, so cash runs down again through the first year before growth carries it.</p></div>
+  <div class="cols">
+    <div class="panel">
+      <div class="legend" id="lg-cash"></div>
+      <div class="chart" id="c-cash"></div>
+      <p class="cap">The lowest point on each line is the capital Dan needs to have available.</p>
+    </div>
+    <div class="panel">
+      <h3>Funding plan</h3>
+      <div class="tablewrap compact" style="border:0"><table id="t-fund"></table></div>
+      <ul class="plain">
+        <li><b>Startup budget (Model v5):</b> $26.6k low to $61.5k high, including a 10–15% contingency. The pro forma uses the midpoint of the one-time items ($33.0k) and models operating losses month by month instead of as a lump sum.</li>
+        <li><b>Presale liability:</b> founding members prepay $275 for 12 books with the price locked. That cash is a debt of books, not profit. Keep it in a separate account until each month's books ship.</li>
+        <li><b>Not tax-deductible:</b> sponsor purchases go to a for-profit LLC, and all messaging must say so.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="unit">
+  <div class="sechead"><span class="eyebrow">Unit economics</span><h2>Where $25.99 goes at 1,000 subscribers</h2>
+  <p>Monthly plan, one child, Lulu print-on-demand. Every offer is priced between its 18% floor and 22% ceiling at the planning volume.</p></div>
+  <div class="cols">
+    <div class="panel">
+      <div class="stackbar" id="stack" role="img" aria-label="Cost stack of the $25.99 monthly box"></div>
+      <div class="costlist" id="costlist"></div>
+      <p class="cap">Fixed costs (content, reviews, narration, software) total about $3,212 a month and are shared across every box. At 100 subscribers they are $29.72 per box, which is why launch months lose money.</p>
+    </div>
+    <div class="panel">
+      <h3>Offer prices (proposed v3)</h3>
+      <div class="tablewrap compact" style="border:0"><table id="t-offers"></table></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Sponsor packs (churches and schools)</h3>
+      <div class="tablewrap compact" style="border:0"><table>
+        <thead><tr><th>Pack</th><th>Bulk carton / child</th><th>Individual boxes / child</th></tr></thead>
+        <tbody>
+        <tr><td>10 children</td><td>$14.75 (Lulu)</td><td>$20.25</td></tr>
+        <tr><td>25 children</td><td>$11.75 (Mixam)</td><td>$20.25</td></tr>
+        <tr><td>50 children</td><td>$11.25 (Mixam)</td><td>$20.25</td></tr>
+        <tr><td>100 children</td><td>$9.95 (Mixam)</td><td>$20.25</td></tr>
+        </tbody></table></div>
+      <p class="cap">All packs land at 19.5–20.4% EBITDA. Bulk cartons are cheaper because one shipment serves many children. No acquisition cost.</p>
+    </div>
+    <div class="panel">
+      <h3>Digital edition (approved 5 Oct 2026)</h3>
+      <ul class="plain">
+        <li>Color the monthly book on an iPad or Galaxy tablet with a stylus; work saves between sessions.</li>
+        <li><b>$7.99/month or $79.99/year</b> per household, up to 4 child profiles; 18.9% and 19.8% EBITDA.</li>
+        <li>Included free for print households (about $0.63 per household a month).</li>
+        <li>500 digital households on top of 1,000 print lifts whole-project EBITDA from 20.4% to 23.5%, which lets the print price fall to about $24.56.</li>
+        <li>As a stand-alone pilot it breaks even at about 830 households. One-time cost $4.4k–$10.9k.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="sechead"><span class="eyebrow">Pricing</span><h2>The price ladder: prices fall as volume grows</h2>
+  <p>The shaded band is the monthly list price that keeps EBITDA between 18% and 22% at each subscriber count. Below about 850 subscribers no realistic price reaches 18% (at 100 subscribers the floor is $62.47), so launch pricing holds at $25.99 and grows into the range.</p></div>
+  <div class="panel">
+    <div class="legend"><span><i class="sw" style="background:var(--band);border:1px solid var(--accent)"></i>In-range price band (18–22%)</span><span><i class="sw" style="background:var(--s1);border-radius:50%"></i>Ladder price</span></div>
+    <div class="chart" id="c-ladder"></div>
+    <p class="cap">Other levers modeled in v5: quarterly shipping for prepaid plans, 5% churn and a $30 CAC together would let the monthly price fall to $22.99 and the annual to $219 at 1,000 subscribers. These are targets to prove with real data before cutting prices.</p>
+  </div>
+</section>
+
+<section id="market">
+  <div class="sechead"><span class="eyebrow">Market</span><h2>Price position against 19 competitors</h2>
+  <p>Monthly price including shipping where known (Scout research, prices checked 4 Oct 2026). Riverleaf sits below the Christian box median and above magazines and free apps.</p></div>
+  <div class="panel">
+    <div class="legend"><span><i class="sw" style="background:var(--faint);border-radius:50%"></i>Competitor</span><span><i class="sw" style="background:var(--accent);border-radius:50%"></i>Riverleaf offer</span></div>
+    <div class="chart" id="c-market"></div>
+    <p class="cap">Free narrated Bible apps (Bible App for Kids, Superbook) mean audio alone is not a reason to pay. The paid case is the new physical book each month, the book-to-app link, age-deepening lessons and the sponsor program.</p>
+  </div>
+</section>
+
+<section id="status">
+  <div class="sechead"><span class="eyebrow">Workstreams</span><h2>Where each workstream stands</h2>
+  <p>Seven workstreams, one chat each, with the charter's Decision Log keeping them in sync. Dan is the only team member; Claude agents draft, research, design and code, and paid reviewers handle theology, art quality, narration, legal and tax.</p></div>
+  <div class="ws">
+    <div class="panel"><h3>1 · Content &amp; Curriculum <span class="pill wait">Draft</span></h3>
+      <ul class="plain"><li>36-month story calendar v1: Genesis–Exodus (Y1), Promised Land to prophets (Y2), Jesus and the early church (Y3), with parables and holiday anchors.</li><li>Month 1 sample story (Creation) written for Bands B, C and D.</li><li>Next: theological board review of the calendar.</li></ul></div>
+    <div class="panel"><h3>2 · Illustration &amp; Design <span class="pill wait">Awaiting approval</span></h3>
+      <ul class="plain"><li>Style guide v0.1 and page quality checklist; three Creation sample pages; automated page-check script.</li><li>AI art must be traced to vector for print (generator output is ~145 DPI).</li><li>Six Riverleaf logo directions drawn; final logo waits on the attorney's trademark OK.</li></ul></div>
+    <div class="panel"><h3>3 · App &amp; Audio <span class="pill wait">Spec done</span></h3>
+      <ul class="plain"><li>App requirements, user flows and a clickable QR landing prototype.</li><li>Mobile web app first on Supabase and Vercel; built so Spanish can be added later.</li><li>Tablet coloring edition approved; human narration is the largest fixed cost (~$1,240/month for 3 bands).</li></ul></div>
+    <div class="panel"><h3>4 · Subscription, Print &amp; Fulfillment <span class="pill wait">Awaiting approval</span></h3>
+      <ul class="plain"><li>Live quotes: Lulu POD at launch, Mixam + 3PL per band at ~500 books/month, Mixam for sponsor cartons.</li><li>Shopify Basic + Appstle (0.5–2% of revenue). Bill on the 5th, print on the 6th, cutoff on the 3rd.</li><li>Open: marker test on Lulu 60# paper, 2-book parcel postage, 3PL quotes.</li></ul></div>
+    <div class="panel"><h3>5 · Finance <span class="pill wait">Pricing pending</span></h3>
+      <ul class="plain"><li>Competitor research (24 products, cited) and Unit Economics Model v5 with pricing scheme, volume curve, cost levers, digital, sponsor packs, expansion scorecard and monthly tracker.</li><li>EBITDA range 18–22% decided; digital pricing approved; print pricing and startup budget await Dan.</li></ul></div>
+    <div class="panel"><h3>6 · Marketing &amp; Sales <span class="pill ok">Brand chosen</span></h3>
+      <ul class="plain"><li>Brand: <b>Riverleaf</b> (Spanish: Hoja del Río), the cleanest of 37 names vetted.</li><li>90-day waitlist plan (Jan 4 – Apr 3, 2027) targeting 200–300 founding members; church and school sponsor pitch.</li><li>Channels: Facebook/Instagram, Pinterest, YouTube, email, churches and homeschool co-ops; Amazon KDP later.</li></ul></div>
+    <div class="panel"><h3>7 · Legal &amp; Governance <span class="pill open">Action needed</span></h3>
+      <ul class="plain"><li>Trademark knockout favorable: no live RIVERLEAF mark; attorney search and filing in Classes 9, 16, 35, 41 still needed.</li><li>NIV permission request (6–8 weeks) gates narration; COPPA review for child profiles and saved drawings; AI-art commercial rights unconfirmed.</li><li>Advisory Board Agreement drafted; Schedule B needs Dan.</li></ul></div>
+  </div>
+  <p class="note">The to-do tracker shows 1 of 52 tasks done and has not been updated since 5 Oct. Eleven tasks due 7–16 Oct still read "Not started"; some may be done and not yet logged.</p>
+</section>
+
+<section id="timeline">
+  <div class="sechead"><span class="eyebrow">Timeline</span><h2>Six months to the first shipped book</h2></div>
+  <div class="panel" style="overflow-x:auto">
+    <div class="gantt" id="gantt"></div>
+    <p class="cap">Red line: today (14 Oct 2026). Grey phases (Canada, Mexico and the Spanish edition) are outside this pro forma and depend on the June 2027 go/no-go review.</p>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="sechead"><span class="eyebrow">Decisions &amp; risks</span><h2>What the team needs from Dan, and what could move the numbers</h2></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Decisions open</h3>
+      <div class="tablewrap compact" style="border:0"><table>
+        <thead><tr><th>Decision</th><th>Was due</th></tr></thead>
+        <tbody>
+          <tr><td>Approve v3 pricing ($25.99/mo, $279/yr, founding $275, sibling, gift and sponsor prices) <i>T01</i></td><td>9 Oct</td></tr>
+          <tr><td>Approve house art style and depiction rules <i>T03</i></td><td>9 Oct</td></tr>
+          <tr><td>Approve Lulu, Shopify + Appstle and the billing calendar <i>T04</i></td><td>9 Oct</td></tr>
+          <tr><td>Send the NIV permission request <i>T05</i></td><td>9 Oct</td></tr>
+          <tr><td>Approve startup budget and funding source <i>T02</i></td><td>30 Oct</td></tr>
+          <tr><td>Pick a logo direction (after trademark OK)</td><td>13 Nov</td></tr>
+          <tr><td>Value-adds: family devotionals, journey map, all-bands app access (the child's name on the cover is now included)</td><td>Open</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>Risks to the projections</h3>
+      <ul class="plain">
+        <li><b>Cost to win a family.</b> Model uses $45. Above $45, lifetime value falls below 3× CAC. Meta can't target by religion, so churches and Pinterest carry more weight.</li>
+        <li><b>Paper.</b> If markers bleed through Lulu's 60# stock, the fallback adds $3.40–$4.40 a box until bulk volume.</li>
+        <li><b>NIV permission.</b> Fee unknown ($1,000/yr placeholder) and 6–8 weeks to reply; narration can't be recorded without it.</li>
+        <li><b>Founder time.</b> Dan's time is unpaid and not in EBITDA. A first hire, when review and support hours outgrow him, comes out of margin.</li>
+        <li><b>Child privacy.</b> Child profiles, the child's name printed on each cover and saved drawings fall under the amended COPPA rule. Legal needs to confirm how the parent-provided name is collected, stored and deleted.</li>
+        <li><b>AI art.</b> Pure AI art can't be copyrighted; protection rests on the trademark, the text, layout and activities.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="assumptions">
+  <div class="sechead"><span class="eyebrow">Assumptions</span><h2>How the pro forma was built</h2>
+  <p>Unit costs, prices and fixed costs come straight from Unit Economics Model v5 (Workstream 4 live quotes). The growth ramp, digital uptake, sponsor and Amazon volumes are new assumptions for this summary and should be tested against the waitlist and presale.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Assumption</th><th>Conservative</th><th>Base</th><th>Upside</th></tr></thead>
+    <tbody>
+      <tr><td>Founding-member families at launch ($275/yr, 12 books)</td><td>200</td><td>300</td><td>450</td></tr>
+      <tr><td>New boxes per month at launch, monthly growth (seasonal: Easter, back-to-school, Christmas peaks)</td><td>70, +3.5%</td><td>110, +4.0%</td><td>160, +4.5%</td></tr>
+      <tr><td>Blended monthly churn (model's monthly plan alone: 8%)</td><td>7.0%</td><td>5.5%</td><td>4.5%</td></tr>
+      <tr><td>Cost to win a new paying family (siblings carry none)</td><td>$55</td><td>$45</td><td>$35</td></tr>
+      <tr><td>Founding members who renew after year 1</td><td>60%</td><td>70%</td><td>80%</td></tr>
+      <tr><td>Digital-only households won per new print family (7.5% churn, $35 CAC, $7.33 blended)</td><td>0.35</td><td>0.50</td><td>0.60</td></tr>
+      <tr><td>Sponsored children by March 2030 (70% bulk carton; $13.95 avg per child)</td><td>750</td><td>1,500</td><td>2,500</td></tr>
+      <tr><td>Amazon KDP single-story books from July 2027 ($9.99 list, $3.15 royalty)</td><td>60% of Base</td><td>40/mo, +15/mo</td><td>140% of Base</td></tr>
+      <tr><td>Pre-launch one-time spend, Oct 2026 – Mar 2027</td><td colspan="3" style="text-align:center">$33.0k (midpoint of $19.4k–$46.6k, contingency included)</td></tr>
+    </tbody></table></div>
+  <ul class="plain note">
+    <li>Fulfillment per box follows the model's volume curve ($11.53 below 1,000 boxes, falling to $9.74 at 5,000 as bands move to Mixam + 3PL). Card and tax fees 4.04% of revenue; customer service $0.30 per box.</li>
+    <li>Fixed costs: content, reviews and narration $2,878/month; Shopify, Appstle, hosting and email by tier; digital edition $345/month.</li>
+    <li>Price ladder: the monthly list steps to $23.99 at 1,500 boxes, $21.99 at 2,000, $20.99 at 3,000 and $19.99 at 5,000. All offers move by the same ratio and prices never step back up.</li>
+    <li>Range give-back: from month 7, any month above 22% EBITDA returns the excess to families through lower prices or added value, per pricing rule 2.</li>
+    <li>Not modeled: Canada, Mexico and the Spanish edition; income tax; the timing benefit of other prepaid plans (cash arrives earlier than shown); a paid hire.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Source files: <code>my-work (outputs)/projects/christian-coloring-books/</code> (charter, tracker, WS1–WS7 documents, Unit Economics Model v5, Competitor &amp; Pricing Research) and the project docs in Claude. Related pages: <a href="https://claude.ai/artifact/Lhhgr1231ML64xFXHhcXTT">Riverleaf Logo Concepts</a> · <a href="https://claude.ai/artifact/9dVjzzoEnzuFPD9TYxHoWH">Storybook QR Prototype</a>.</span>
+  <span>Projections are planning estimates, not financial advice. Trademark results are a preliminary screen, not a clearance opinion.</span>
+</footer>
+</div>
+
+<script>
+const DATA = {"Conservative":{"first18":"2028-06","firstpos":"2027-10","mincash":-45685,"fy":[{"rev_print":193792,"rev_dig":11597,"rev_sp":12171,"rev_kdp":1956,"give":0,"rev":219516,"fulfil":95882,"fees":7829,"cs":2497,"dig_var":1369,"sp_var":7076,"cogs":114654,"fixed_content":34540,"fixed_sw":6228,"mkt":66321,"ebitda":-2227,"boxes":1075,"fam":903,"dig":241,"sp":173,"list":25.99,"cash":-45685},{"rev_print":352528,"rev_dig":29812,"rev_sp":53005,"rev_kdp":6180,"give":0,"rev":441526,"fulfil":172394,"fees":14242,"cs":4616,"dig_var":3216,"sp_var":30815,"cogs":225284,"fixed_content":34540,"fixed_sw":8148,"mkt":97320,"ebitda":76234,"boxes":1650,"fam":1386,"dig":451,"sp":445,"list":23.99,"cash":30549},{"rev_print":510734,"rev_dig":49870,"rev_sp":101771,"rev_kdp":10263,"give":4246,"rev":668391,"fulfil":262531,"fees":20634,"cs":7370,"dig_var":5321,"sp_var":59166,"cogs":355021,"fixed_content":34540,"fixed_sw":8148,"mkt":146686,"ebitda":123996,"boxes":2565,"fam":2154,"dig":716,"sp":750,"list":21.99,"cash":154545}],"m":[["2027-04",343,7921,226,0,0,0,-5536,11034],["2027-05",401,9279,350,0,0,0,-2559,3018],["2027-06",450,10420,453,152,0,0,-1589,-4028],["2027-07",497,11530,553,349,104,0,-1003,-10487],["2027-08",571,13273,710,568,132,0,-1661,-17605],["2027-09",639,14872,854,802,161,0,-627,-23689],["2027-10",697,16232,975,1049,189,0,467,-28680],["2027-11",790,18404,1171,1305,217,0,-418,-34554],["2027-12",899,20960,1401,1570,246,0,-199,-40210],["2028-01",957,22337,1522,1843,274,0,3081,-42586],["2028-02",1006,23473,1620,2123,302,0,4037,-44006],["2028-03",1075,25090,1763,2409,331,0,3778,-45685],["2028-04",1017,23860,1859,2701,359,0,4407,-41278],["2028-05",1044,24502,1932,2998,387,0,5357,-35921],["2028-06",1062,24914,1982,3301,416,0,6209,-29712],["2028-07",1081,25372,2035,3608,444,0,6466,-23246],["2028-08",1145,26872,2184,3919,472,0,4938,-18307],["2028-09",1203,28235,2317,4235,501,0,6001,-12306],["2028-10",1249,29310,2424,4554,529,0,7280,-5027],["2028-11",1350,31680,2648,4877,558,0,5598,572],["2028-12",1478,34693,2929,5204,586,0,5694,6265],["2029-01",1533,33217,3051,5535,614,0,7615,13880],["2029-02",1575,34124,3144,5868,643,0,8816,22696],["2029-03",1650,35750,3307,6205,671,0,7853,30549],["2029-04",1695,36710,3404,6545,699,0,9999,40548],["2029-05",1725,37366,3469,6888,728,637,10519,51067],["2029-06",1741,37718,3504,7234,756,1758,10440,61507],["2029-07",1761,38149,3547,7583,784,1703,10639,72146],["2029-08",1849,40048,3735,7934,813,0,9680,81827],["2029-09",1928,41768,3905,8288,841,0,10949,92775],["2029-10",1990,43101,4035,8644,869,149,12430,105206],["2029-11",2135,42395,4346,9003,898,0,5998,111203],["2029-12",2322,46115,4746,9365,926,0,5451,116654],["2030-01",2399,47645,4906,9728,954,0,12041,128695],["2030-02",2457,48787,5024,10094,983,0,13714,142409],["2030-03",2565,50933,5250,10462,1011,0,12136,154545]],"pre":[["2026-10",-3297],["2026-11",-8243],["2026-12",-14838],["2027-01",-21432],["2027-02",-527],["2027-03",22027]]},"Base":{"first18":"2028-02","firstpos":"2027-07","mincash":-21432,"fy":[{"rev_print":304984,"rev_dig":26600,"rev_sp":24342,"rev_kdp":3260,"give":0,"rev":359186,"fulfil":151035,"fees":12321,"cs":4045,"dig_var":2857,"sp_var":14151,"cogs":184410,"fixed_content":34540,"fixed_sw":7258,"mkt":99420,"ebitda":33557,"boxes":1809,"fam":1520,"dig":559,"sp":345,"list":23.99,"cash":-13255},{"rev_print":573677,"rev_dig":71064,"rev_sp":106011,"rev_kdp":10300,"give":17004,"rev":744048,"fulfil":295866,"fees":23177,"cs":8505,"dig_var":7247,"sp_var":61631,"cogs":396426,"fixed_content":34540,"fixed_sw":8148,"mkt":154713,"ebitda":150221,"boxes":3141,"fam":2639,"dig":1098,"sp":890,"list":20.99,"cash":136967},{"rev_print":922373,"rev_dig":124949,"rev_sp":203541,"rev_kdp":17104,"give":53162,"rev":1214806,"fulfil":481578,"fees":37264,"cs":14673,"dig_var":12696,"sp_var":118331,"cogs":664542,"fixed_content":34540,"fixed_sw":8148,"mkt":247257,"ebitda":260319,"boxes":5240,"fam":4402,"dig":1837,"sp":1500,"list":19.99,"cash":397285}],"m":[["2027-04",522,12058,508,0,0,0,-6166,35176],["2027-05",616,14262,787,0,0,0,-1654,25336],["2027-06",697,16161,1021,304,0,0,-112,17039],["2027-07",777,18046,1249,698,173,0,1013,9866],["2027-08",902,20977,1611,1136,220,0,329,2009],["2027-09",1019,23729,1943,1605,268,0,2034,-4143],["2027-10",1122,26140,2225,2097,315,0,4186,-8144],["2027-11",1283,29909,2682,2610,362,0,3484,-12845],["2027-12",1473,34368,3222,3141,410,0,4622,-16409],["2028-01",1584,34125,3511,3686,457,0,7367,-16598],["2028-02",1679,36191,3749,4246,504,0,9322,-14832],["2028-03",1809,39018,4093,4818,551,0,9133,-13255],["2028-04",1785,38665,4328,5402,598,260,10721,-2533],["2028-05",1851,40110,4511,5997,646,1847,10872,8338],["2028-06",1902,41205,4641,6601,693,3359,10952,19290],["2028-07",1956,42372,4781,7215,740,3658,11319,30609],["2028-08",2085,41409,5152,7838,788,0,9312,39921],["2028-09",2206,43811,5491,8469,835,0,11175,51096],["2028-10",2308,45827,5765,9108,882,0,13420,64516],["2028-11",2505,49749,6331,9755,929,0,10926,75442],["2028-12",2753,54671,7043,10409,976,0,11291,86733],["2029-01",2877,57140,7364,11069,1024,2780,16240,102972],["2029-02",2980,59174,7614,11737,1071,5099,16389,119361],["2029-03",3141,59543,8044,12411,1118,0,17605,136967],["2029-04",3251,61613,8308,13091,1166,3641,17718,154685],["2029-05",3336,63227,8498,13777,1213,5694,17824,172509],["2029-06",3396,64374,8611,14468,1260,7680,17827,190336],["2029-07",3463,65643,8746,15166,1307,7724,18290,208627],["2029-08",3652,69223,9258,15868,1354,969,20842,229468],["2029-09",3828,72568,9725,16576,1402,2707,21464,250932],["2029-10",3975,75339,10094,17289,1449,5453,21718,272650],["2029-11",4276,81042,10935,18007,1496,0,22312,294962],["2029-12",4658,88288,12015,18729,1544,0,21802,316764],["2030-01",4843,91800,12473,19457,1591,7498,25921,342685],["2030-02",4994,94662,12822,20189,1638,10544,26129,368814],["2030-03",5240,94597,13464,20925,1685,1254,28472,397285]],"pre":[["2026-10",-3297],["2026-11",-8243],["2026-12",-14838],["2027-01",-21432],["2027-02",13223],["2027-03",49527]]},"Upside":{"first18":"2027-10","firstpos":"2027-05","mincash":-21432,"fy":[{"rev_print":432761,"rev_dig":47444,"rev_sp":40570,"rev_kdp":4564,"give":2837,"rev":522502,"fulfil":220934,"fees":17484,"cs":6160,"dig_var":4919,"sp_var":23586,"cogs":273083,"fixed_content":34540,"fixed_sw":7848,"mkt":133232,"ebitda":73799,"boxes":2818,"fam":2367,"dig":1008,"sp":576,"list":21.99,"cash":27627},{"rev_print":887877,"rev_dig":131771,"rev_sp":176685,"rev_kdp":14421,"give":67920,"rev":1142834,"fulfil":464248,"fees":35870,"cs":14118,"dig_var":13161,"sp_var":102718,"cogs":630115,"fixed_content":34540,"fixed_sw":8148,"mkt":219780,"ebitda":250251,"boxes":5348,"fam":4492,"dig":2077,"sp":1483,"list":19.99,"cash":277878},{"rev_print":1562817,"rev_dig":243601,"rev_sp":339235,"rev_kdp":23946,"give":174649,"rev":1994950,"fulfil":828180,"fees":63138,"cs":25972,"dig_var":24309,"sp_var":197218,"cogs":1138817,"fixed_content":34540,"fixed_sw":10548,"mkt":372156,"ebitda":438889,"boxes":9502,"fam":7982,"dig":3665,"sp":2500,"list":19.99,"cash":716767}],"m":[["2027-04",776,17911,886,0,0,0,-5911,72587],["2027-05",915,21190,1376,0,0,0,235,60544],["2027-06",1038,24069,1789,507,0,0,2529,50794],["2027-07",1162,26967,2194,1164,243,0,4517,43033],["2027-08",1353,31456,2840,1894,309,0,4375,35129],["2027-09",1535,32990,3437,2674,375,0,4954,28750],["2027-10",1699,36530,3949,3495,441,0,7997,25413],["2027-11",1951,42000,4778,4350,507,0,7232,21311],["2027-12",2252,44463,5765,5234,573,0,5288,16210],["2028-01",2436,48123,6298,6144,639,0,12896,18717],["2028-02",2599,51359,6744,7077,706,2002,14054,22383],["2028-03",2818,55703,7389,8030,772,835,15633,27627],["2028-04",2860,56791,7837,9003,838,4559,15380,43007],["2028-05",2986,59303,8191,9994,904,7236,15655,58662],["2028-06",3089,58552,8453,11002,970,6895,15858,74520],["2028-07",3198,60613,8733,12025,1036,7396,16503,91023],["2028-08",3426,64938,9453,13063,1102,2075,19026,110049],["2028-09",3644,69067,10118,14115,1169,4181,19863,129912],["2028-10",3833,72656,10664,15180,1235,7157,20367,150279],["2028-11",4178,79186,11773,16258,1301,528,23758,174037],["2028-12",4607,87325,13171,17348,1367,0,25054,199091],["2029-01",4843,91803,13821,18449,1433,11271,25132,224222],["2029-02",5047,91102,14341,19562,1499,10270,25571,249794],["2029-03",5348,96541,15217,20685,1566,6353,28084,277878],["2029-04",5568,100503,15775,21818,1632,12096,28079,305957],["2029-05",5750,103793,16190,22961,1698,15337,28447,334404],["2029-06",5893,106380,16461,24114,1764,18474,28654,363058],["2029-07",6048,109176,16778,25276,1830,18768,29544,392602],["2029-08",6407,115655,17850,26447,1896,9105,33604,426206],["2029-09",6749,121837,18841,27627,1962,12053,34807,461013],["2029-10",7045,127172,19641,28815,2029,16504,35454,496467],["2029-11",7605,137275,21406,30011,2095,4542,40974,537441],["2029-12",8309,149999,23668,31216,2161,300,45484,582925],["2030-01",8688,156828,24671,32428,2227,21336,42860,625784],["2030-02",9011,162671,25460,33648,2293,26405,43487,669271],["2030-03",9502,171527,26860,34875,2359,19732,47496,716767]],"pre":[["2026-10",-3297],["2026-11",-8243],["2026-12",-14838],["2027-01",-21432],["2027-02",33848],["2027-03",90777]]}};
+const SCN = ['Conservative','Base','Upside'];
+const SCOL = {Conservative:'--s2',Base:'--s1',Upside:'--s3'};
+let cur = 'Base';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $ = id => document.getElementById(id);
+const fmt$ = (v,d=0) => (v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmtK = v => { const a=Math.abs(v); const s=a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e3?(a/1e3).toFixed(a>=1e5?0:1)+'k':a.toFixed(0); return (v<0?'−':'')+'$'+s; };
+const fmtN = v => Math.round(v).toLocaleString('en-US');
+const pct = v => (v*100).toFixed(1)+'%';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlab = s => MON[+s.slice(5)-1]+' ’'+s.slice(2,4);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function niceTicks(min,max,n=5){const span=max-min||1;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>span/s<=n);const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;const t=[];for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(6));return t;}
+
+/* Generic chart: line or stacked bars over categorical x, with hover crosshair + tooltip */
+function chart(host,o){
+  host.innerHTML='';
+  const W=Math.max(320,host.clientWidth||640), H=o.h||260, m={l:58,r:14,t:12,b:28};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.label||''},host);
+  const n=o.x.length, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  let ymin=0,ymax=0;
+  if(o.type==='stack'){o.x.forEach((_,i)=>{let s=0;o.series.forEach(se=>s+=Math.max(0,se.v[i]));ymax=Math.max(ymax,s);});}
+  else{o.series.forEach(se=>se.v.forEach(v=>{ymax=Math.max(ymax,v);ymin=Math.min(ymin,v);}));}
+  if(o.band){ymax=Math.max(ymax,o.band[1]);}
+  if(o.ymin!==undefined)ymin=Math.max(ymin,o.ymin);
+  if(o.ymaxMin)ymax=Math.max(ymax,o.ymaxMin);
+  (o.refs||[]).forEach(r=>ymax=Math.max(ymax,r.y));
+  const ticks=niceTicks(ymin,ymax,5); ymin=ticks[0]; ymax=ticks[ticks.length-1];
+  const X=i=> o.type==='stack'? m.l+iw*(i+0.5)/n : m.l+iw*i/(n-1);
+  const Y=v=> m.t+ih*(1-(v-ymin)/(ymax-ymin));
+  const lineC=css('--line'), mut=css('--muted');
+  if(o.band) el('rect',{x:m.l,y:Y(o.band[1]),width:iw,height:Y(o.band[0])-Y(o.band[1]),fill:css('--band')},svg);
+  ticks.forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:t===0?mut:lineC,'stroke-width':t===0?1:.7},svg);const tx=el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=o.yfmt(t);});
+  const every=o.every||(W<520?12:6);
+  o.x.forEach((lab,i)=>{if(i%every===0){const tx=el('text',{x:X(i),y:H-8,'text-anchor':'middle'},svg);tx.textContent=o.xfmt?o.xfmt(lab):lab;}});
+  (o.refs||[]).forEach(r=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(r.y),y2:Y(r.y),stroke:mut,'stroke-dasharray':'4 4','stroke-width':1},svg);const tx=el('text',{x:W-m.r,y:Y(r.y)-5,'text-anchor':'end'},svg);tx.textContent=r.label;});
+  if(o.type==='stack'){
+    const bw=Math.max(2,iw/n-2);
+    o.x.forEach((_,i)=>{let base=0;o.series.forEach(se=>{const v=Math.max(0,se.v[i]);if(v<=0)return;const y0=Y(base),y1=Y(base+v);el('rect',{x:X(i)-bw/2,y:y1,width:bw,height:Math.max(0,y0-y1-(base>0?1:0)),fill:css(se.c),rx:base+v===o.series.reduce((s,q)=>s+Math.max(0,q.v[i]),0)?2:0},svg);base+=v;});});
+  } else {
+    o.series.forEach(se=>{const d=se.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');el('path',{d,fill:'none',stroke:css(se.c),'stroke-width':se.w||2,'stroke-linejoin':'round','stroke-linecap':'round',class:'ln',opacity:se.dim?.35:1},svg);
+      const li=se.v.length-1; el('circle',{cx:X(li),cy:Y(se.v[li]),r:3.5,fill:css(se.c),stroke:css('--surface'),'stroke-width':2},svg);});
+  }
+  const cross=el('line',{x1:0,x2:0,y1:m.t,y2:m.t+ih,stroke:mut,'stroke-width':1,opacity:0},svg);
+  const dots=o.type==='stack'?[]:o.series.map(se=>el('circle',{r:4,fill:css(se.c),stroke:css('--surface'),'stroke-width':2,opacity:0},svg));
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;host.appendChild(tip);
+  const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'},svg);
+  function move(ev){const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*W/r.width;let i=o.type==='stack'?Math.floor((px-m.l)/iw*n):Math.round((px-m.l)/iw*(n-1));i=Math.max(0,Math.min(n-1,i));
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',.5);
+    dots.forEach((d,k)=>{d.setAttribute('cx',X(i));d.setAttribute('cy',Y(o.series[k].v[i]));d.setAttribute('opacity',1);});
+    let h=`<b>${o.xfmt?o.xfmt(o.x[i]):o.x[i]}</b>`;o.series.forEach(se=>h+=`<div class="r"><span><i class="sw" style="background:var(${se.c})"></i> ${se.n}</span><span>${(o.tfmt||o.yfmt)(se.v[i])}</span></div>`);
+    if(o.extra)h+=o.extra(i);
+    tip.innerHTML=h;tip.hidden=false;const hx=X(i)*r.width/W;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,hx+12),r.width-tw)+'px';if(hx+12+tw>r.width)tip.style.left=Math.max(0,hx-tw-12)+'px';tip.style.top='6px';}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0));});
+}
+function legend(id,items,line){$(id).innerHTML=items.map(([n,c])=>`<span><i class="sw${line?' line':''}" style="background:var(${c})"></i>${n}</span>`).join('');}
+
+const months = DATA.Base.m.map(r=>r[0]);
+function renderAll(){
+  const d=DATA[cur];
+  document.querySelectorAll('.scn').forEach(e=>e.textContent=cur);
+  // ramp: all scenarios, selected emphasized
+  legend('lg-ramp',SCN.map(s=>[s,SCOL[s]]),true);
+  chart($('c-ramp'),{x:months,xfmt:mlab,label:'Active subscriber boxes by scenario',series:SCN.map(s=>({n:s,c:SCOL[s],v:DATA[s].m.map(r=>r[1]),w:s===cur?3:2,dim:s!==cur})),yfmt:fmtN,refs:[{y:850,label:'~850: enters 18–22% range'}],h:280});
+  // revenue stack
+  const RS=[['Print subscriptions','--s1',2],['Digital edition','--s2',3],['Sponsor packs','--s3',4],['Amazon KDP','--s4',5]];
+  legend('lg-rev',RS.map(r=>[r[0],r[1]]));
+  chart($('c-rev'),{type:'stack',x:months,xfmt:mlab,label:'Monthly revenue by stream',series:RS.map(([n,c,k])=>({n,c,v:d.m.map(r=>k===2?r[2]-r[6]:r[k])})),yfmt:fmtK,tfmt:v=>fmt$(v),extra:i=>{const r=d.m[i];const tot=r[2]+r[3]+r[4]+r[5]-r[6];return `<div class="r"><span>Total</span><span>${fmt$(tot)}</span></div>`},h:240});
+  // margin
+  const mg=d.m.map(r=>{const rev=r[2]+r[3]+r[4]+r[5]-r[6];return rev?r[7]/rev*100:0;});
+  chart($('c-margin'),{x:months,xfmt:mlab,label:'Monthly EBITDA margin',series:[{n:'EBITDA %',c:'--s1',v:mg}],band:[18,22],ymin:-60,yfmt:v=>v+'%',tfmt:v=>v.toFixed(1)+'%',extra:i=>`<div class="r"><span>EBITDA</span><span>${fmt$(d.m[i][7])}</span></div>`,h:240});
+  // cash
+  legend('lg-cash',SCN.map(s=>[s,SCOL[s]]),true);
+  const cx=DATA.Base.pre.map(r=>r[0]).concat(months);
+  chart($('c-cash'),{x:cx,xfmt:mlab,label:'Cumulative cash by scenario',series:SCN.map(s=>({n:s,c:SCOL[s],v:DATA[s].pre.map(r=>r[1]).concat(DATA[s].m.map(r=>r[8])),w:s===cur?3:2,dim:s!==cur})),yfmt:fmtK,tfmt:v=>fmt$(v),h:260});
+  renderPL(); renderKPIs();
+}
+function renderKPIs(){
+  const b=DATA.Base, f=b.fy;
+  const k=[[fmtK(f[2].rev),'FY3 revenue (Apr 2029 – Mar 2030)'],[pct(f[2].ebitda/f[2].rev),'FY3 EBITDA margin'],[fmtN(f[2].boxes),'Active boxes, March 2030'],[mlab(b.firstpos),'First profitable month'],[fmtK(-b.mincash),'Peak founder capital needed']];
+  $('kpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span></div>`).join('');
+  $('fy1pct').textContent=pct(f[0].ebitda/f[0].rev);
+  $('sumlist').innerHTML=[
+    `Revenue grows from <b>${fmtK(f[0].rev)}</b> in FY1 to <b>${fmtK(f[1].rev)}</b> in FY2 and <b>${fmtK(f[2].rev)}</b> in FY3.`,
+    `EBITDA: <b>${fmtK(f[0].ebitda)}</b> (${pct(f[0].ebitda/f[0].rev)}), <b>${fmtK(f[1].ebitda)}</b> (${pct(f[1].ebitda/f[1].rev)}), <b>${fmtK(f[2].ebitda)}</b> (${pct(f[2].ebitda/f[2].rev)}).`,
+    `First profitable month <b>${mlab(b.firstpos)}</b>; monthly EBITDA reaches 18% in <b>${mlab(b.first18)}</b>.`,
+    `By March 2030: ${fmtN(f[2].boxes)} boxes (about ${fmtN(f[2].fam)} families), ${fmtN(f[2].dig)} digital households and ${fmtN(f[2].sp)} sponsored children. The monthly price has stepped down to $${f[2].list}.`,
+    `Peak capital need is about <b>${fmtK(-b.mincash)}</b>, before presale cash arrives. Conservative case: ${fmtK(-DATA.Conservative.mincash)}.`
+  ].map(s=>`<li>${s}</li>`).join('');
+}
+function renderPL(){
+  const f=DATA[cur].fy; const c=v=>`<td class="${v<0?'neg':''}">${fmt$(v)}</td>`;
+  const row=(lab,fn,cls='')=>`<tr class="${cls}"><td>${lab}</td>${f.map(y=>c(fn(y))).join('')}<td class="${fn(f[0])+fn(f[1])+fn(f[2])<0?'neg':''}">${fmt$(fn(f[0])+fn(f[1])+fn(f[2]))}</td></tr>`;
+  const tot=k=>f.reduce((s,y)=>s+y[k],0);
+  const gp=y=>y.rev-y.cogs;
+  let h=`<thead><tr><th>${cur} case</th><th>FY1 · Apr 27–Mar 28</th><th>FY2 · Apr 28–Mar 29</th><th>FY3 · Apr 29–Mar 30</th><th>3-year total</th></tr></thead><tbody>`;
+  h+=`<tr class="grp"><td colspan="5">Revenue</td></tr>`;
+  h+=row('Print subscriptions',y=>y.rev_print,'sub')+row('Digital edition',y=>y.rev_dig,'sub')+row('Sponsor packs',y=>y.rev_sp,'sub')+row('Amazon KDP royalties',y=>y.rev_kdp,'sub')+row('Less: range give-back (price cuts or value-adds above 22%)',y=>-y.give,'sub');
+  h+=row('Net revenue',y=>y.rev,'tot');
+  h+=`<tr class="grp"><td colspan="5">Cost of revenue</td></tr>`;
+  h+=row('Print, packaging and postage',y=>-y.fulfil,'sub')+row('Card processing and sales-tax software',y=>-y.fees,'sub')+row('Customer service (contractor)',y=>-y.cs,'sub')+row('Digital hosting and sponsor-pack fulfillment',y=>-(y.dig_var+y.sp_var),'sub');
+  h+=row('Gross profit',gp,'tot');
+  h+=`<tr class="sub"><td>Gross margin</td>${f.map(y=>`<td>${pct(gp(y)/y.rev)}</td>`).join('')}<td>${pct((tot('rev')-tot('cogs'))/tot('rev'))}</td></tr>`;
+  h+=`<tr class="grp"><td colspan="5">Operating expenses</td></tr>`;
+  h+=row('Content, reviews, narration, NIV license, admin',y=>-y.fixed_content,'sub')+row('Software, platform and digital edition',y=>-y.fixed_sw,'sub')+row('Marketing and customer acquisition',y=>-y.mkt,'sub');
+  h+=row('EBITDA',y=>y.ebitda,'tot');
+  h+=`<tr><td><b>EBITDA margin</b></td>${f.map(y=>`<td><b>${pct(y.ebitda/y.rev)}</b></td>`).join('')}<td><b>${pct(tot('ebitda')/tot('rev'))}</b></td></tr>`;
+  h+=`<tr class="grp"><td colspan="5">Year-end metrics</td></tr>`;
+  const mrow=(lab,fn)=>`<tr class="sub"><td>${lab}</td>${f.map(y=>`<td>${fn(y)}</td>`).join('')}<td></td></tr>`;
+  h+=mrow('Active boxes (children)',y=>fmtN(y.boxes))+mrow('Print families',y=>fmtN(y.fam))+mrow('Digital-only households',y=>fmtN(y.dig))+mrow('Sponsored children',y=>fmtN(y.sp))+mrow('Monthly list price',y=>'$'+y.list)+mrow('Ending cash (cumulative)',y=>fmt$(y.cash));
+  $('t-pl').innerHTML=h+'</tbody>';
+  // scenario summary
+  let s=`<thead><tr><th>Scenario</th><th>FY1 revenue</th><th>FY3 revenue</th><th>FY1 EBITDA</th><th>FY3 EBITDA</th><th>Boxes Mar 2030</th><th>First profit</th><th>Peak capital</th></tr></thead><tbody>`;
+  SCN.forEach(n=>{const F=DATA[n].fy;s+=`<tr${n===cur?' style="font-weight:700"':''}><td><i class="sw" style="background:var(${SCOL[n]})"></i> ${n}</td><td>${fmtK(F[0].rev)}</td><td>${fmtK(F[2].rev)}</td><td class="${F[0].ebitda<0?'neg':''}">${fmtK(F[0].ebitda)} (${pct(F[0].ebitda/F[0].rev)})</td><td>${fmtK(F[2].ebitda)} (${pct(F[2].ebitda/F[2].rev)})</td><td>${fmtN(F[2].boxes)}</td><td>${mlab(DATA[n].firstpos)}</td><td>${fmtK(-DATA[n].mincash)}</td></tr>`;});
+  $('t-scn').innerHTML=s+'</tbody>';
+  // funding table
+  let fu=`<thead><tr><th>Scenario</th><th>Presale cash</th><th>Peak capital</th><th>Low point</th></tr></thead><tbody>`;
+  const fam={Conservative:200,Base:300,Upside:450};
+  SCN.forEach(n=>{const all=DATA[n].pre.concat(DATA[n].m.map(r=>[r[0],r[8]]));const lo=all.reduce((a,b)=>b[1]<a[1]?b:a);fu+=`<tr${n===cur?' style="font-weight:700"':''}><td>${n}</td><td>${fmtK(fam[n]*275)}</td><td>${fmtK(-lo[1])}</td><td>${mlab(lo[0])}</td></tr>`;});
+  $('t-fund').innerHTML=fu+'</tbody>';
+}
+// Static pieces
+(function(){
+  const seg=$('seg');
+  seg.innerHTML=SCN.map(s=>`<button type="button" id="b-${s}" aria-pressed="${s===cur}">${s}</button>`).join('');
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+  // cost stack
+  const items=[['Printing (Lulu, avg of bands)',5.88,'--s1'],['Lulu order fee',0.75,'--s2'],['Postage (Lulu Mail, tracked)',5.69,'--s3'],['Card + sales-tax fees',1.15,'--s4'],['Fixed costs share',3.21,'--s5'],['Acquisition + service',3.90,'--s7'],['EBITDA',5.41,'--s6']];
+  $('stack').innerHTML=items.map(([n,v,c])=>`<div title="${n}: $${v.toFixed(2)}" style="flex:${v};background:var(${c},var(--faint))"></div>`).join('');
+  $('costlist').innerHTML=items.map(([n,v,c])=>`<i class="sw" style="background:var(${c},var(--faint))"></i><span>${n}</span><span class="amt">$${v.toFixed(2)}</span>`).join('')+`<span></span><b>Monthly price</b><b class="amt">$25.99</b>`;
+  // offers
+  const off=[['Monthly','$25.99','20.8%'],['6-month prepay','$143.94','20.1%'],['12-month prepay','$279','20.5%'],['Sibling add-on, monthly','$14.49','19.5%'],['Sibling add-on, 12-month','$169','19.2%'],['Gift, 3 / 6 / 12 months','$89.99 / $161.94 / $299','19.2–21.2%'],['Founding member, 12-month (cap 500)','$275, price locked','19.4%'],['Digital only, monthly / annual','$7.99 / $79.99','18.9% / 19.8%']];
+  $('t-offers').innerHTML=`<thead><tr><th>Offer</th><th>Price</th><th>EBITDA</th></tr></thead><tbody>`+off.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`<tr class="sub"><td>Blended across the offer mix</td><td>$23.47/box</td><td>20.4%</td></tr></tbody>`;
+  // gantt
+  const start=new Date(2026,9,1), end=new Date(2028,0,1), span=end-start;
+  const P=[['0 · Foundation','2026-10-01','2026-11-30'],['1 · Build','2026-12-01','2027-02-28'],['2 · Pre-launch & presale','2027-02-01','2027-03-31'],['3 · US launch','2027-04-01','2027-06-30'],['4 · Go / no-go','2027-06-15','2027-06-30'],['5 · Expansion (CA, MX, ES)','2027-07-01','2027-08-31',1],['6 · Scale','2027-09-01','2027-12-31']];
+  const pos=d=>((new Date(d)-start)/span*100);
+  const now=pos('2026-10-14');
+  let g=''; P.forEach(([n,a,b,ex])=>{g+=`<span>${n}</span><div class="gtrack"><div class="gbar${ex?' ex':''}" style="left:${pos(a)}%;width:${Math.max(1.2,pos(b)-pos(a))}%"></div><div class="gnow" style="left:${now}%"></div></div>`;});
+  g+=`<span></span><div class="gscale"><span>Oct 2026</span><span>Jan 2027</span><span>Apr 2027</span><span>Jul 2027</span><span>Oct 2027</span><span>Dec 2027</span></div>`;
+  $('gantt').innerHTML=g;
+})();
+function renderStatic(){
+  // ladder chart
+  const host=$('c-ladder');host.innerHTML='';
+  const V=[500,750,1000,1500,2000,3000,5000,10000], lo=[29.09,26.42,25.20,22.93,21.91,20.04,19.12,18.24], hi=[30.65,27.83,26.54,24.15,23.08,21.11,20.14,19.22], lad=[29.99,26.99,25.99,23.99,21.99,20.99,19.99,18.99];
+  const W=Math.max(320,host.clientWidth||640),H=250,m={l:52,r:16,t:12,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'In-range monthly price band by subscriber count'},host);
+  const X=i=>m.l+iw*i/(V.length-1), Y=v=>m.t+ih*(1-(v-16)/(32-16));
+  [16,20,24,28,32].forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:css('--line'),'stroke-width':.7},svg);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end'},svg).textContent='$'+t;});
+  const top=hi.map((v,i)=>`${X(i)},${Y(v)}`).join(' '), bot=lo.map((v,i)=>`${X(i)},${Y(v)}`).reverse().join(' ');
+  el('polygon',{points:top+' '+bot,fill:css('--band'),stroke:css('--accent'),'stroke-width':1},svg);
+  V.forEach((v,i)=>{el('text',{x:X(i),y:H-12,'text-anchor':'middle'},svg).textContent=v>=1000?(v/1000)+'k':v;});
+  el('text',{x:m.l+iw/2,y:H,'text-anchor':'middle'},svg).textContent='Active subscribers';
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;host.appendChild(tip);
+  lad.forEach((v,i)=>{const c=el('circle',{cx:X(i),cy:Y(v),r:5,fill:css('--s1'),stroke:css('--surface'),'stroke-width':2},svg);
+    const hitc=el('circle',{cx:X(i),cy:Y(v),r:14,fill:'transparent'},svg);
+    const show=()=>{tip.innerHTML=`<b>${V[i].toLocaleString()} subscribers</b><div class="r"><span>Ladder price</span><span>$${v}</span></div><div class="r"><span>18% floor</span><span>$${lo[i]}</span></div><div class="r"><span>22% ceiling</span><span>$${hi[i]}</span></div>`;tip.hidden=false;const r=svg.getBoundingClientRect();const hx=X(i)*r.width/W;tip.style.left=Math.min(Math.max(0,hx+10),r.width-tip.offsetWidth)+'px';tip.style.top='6px';};
+    hitc.addEventListener('pointerenter',show);hitc.addEventListener('pointerdown',show);hitc.addEventListener('pointerleave',()=>tip.hidden=true);
+    if(i===2){el('text',{x:X(i)+8,y:Y(v)-10},svg).textContent='Launch price $25.99';}
+  });
+  // market strip
+  const mh=$('c-market');mh.innerHTML='';
+  const rows=[['Christian boxes',[['Love Jesus Kids Box (4–9)',39.99],['Love Jesus Kids Box (10+)',42.99],['Rooted Kids',34.95],['Bible Time Fun',39.99],['Scripture Sprouts',31.65],['Kids Faith Krate',28.99],['Catholic Family Crate',39.99]]],
+    ['Secular boxes & books',[['KiwiCo',24],['Little Passports',32],['Raddish Kids',28.95],['Bookroo',24.94],['Highlights Puzzle Buzz',15],['Coloring Book Club (+ship)',17.49]]],
+    ['Magazines',[['Clubhouse / Clubhouse Jr.',2.5],['Our Little Friend',4.02],['Highlights',4],['National Geographic Kids',3.25]]],
+    ['Apps',[['Minno',10.99],['Bible App for Kids',0],['Superbook',0]]],
+    ['Riverleaf',[['Monthly plan',25.99],['12-month prepay (per box)',23.25],['Digital only',7.99]],1]];
+  const MW=Math.max(320,mh.clientWidth||640),lw=Math.min(150,MW*.32),MH=rows.length*40+36,mm={l:lw,r:16,t:8},miw=MW-mm.l-mm.r;
+  const ms=el('svg',{viewBox:`0 0 ${MW} ${MH}`,role:'img','aria-label':'Monthly price comparison with competitors'},mh);
+  const MX=v=>mm.l+miw*v/45;
+  [0,10,20,30,40].forEach(t=>{el('line',{x1:MX(t),x2:MX(t),y1:mm.t,y2:MH-26,stroke:css('--line'),'stroke-width':.7},ms);el('text',{x:MX(t),y:MH-10,'text-anchor':'middle'},ms).textContent='$'+t;});
+  const mt=document.createElement('div');mt.className='tip';mt.hidden=true;mh.appendChild(mt);
+  rows.forEach(([lab,pts,rl],ri)=>{const y=mm.t+20+ri*40;const t=el('text',{x:0,y:y+4},ms);t.textContent=lab;if(rl){t.setAttribute('style','fill:var(--accent);font-weight:700');}
+    el('line',{x1:mm.l,x2:MW-mm.r,y1:y,y2:y,stroke:css('--line'),'stroke-width':.5},ms);
+    pts.forEach(([n,v],k)=>{const dy=rl?0:((k%3)-1)*6;el('circle',{cx:MX(v),cy:y+dy,r:rl?6:5,fill:rl?css('--accent'):css('--faint'),stroke:css('--surface'),'stroke-width':2},ms);
+      const h=el('circle',{cx:MX(v),cy:y+dy,r:12,fill:'transparent'},ms);const show=()=>{mt.innerHTML=`<b>${n}</b><div class="r"><span>${lab}</span><span>$${v.toFixed(2)}/mo</span></div>`;mt.hidden=false;const r=ms.getBoundingClientRect();const hx=MX(v)*r.width/MW;mt.style.left=Math.min(Math.max(0,hx+10),r.width-mt.offsetWidth)+'px';mt.style.top=((y+12)*r.height/MH)+'px';};
+      h.addEventListener('pointerenter',show);h.addEventListener('pointerdown',show);h.addEventListener('pointerleave',()=>mt.hidden=true);});
+  });
+}
+function full(){renderAll();renderStatic();}
+full();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(full,150);});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',full);
+new MutationObserver(full).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+
+</body>
+</html>
