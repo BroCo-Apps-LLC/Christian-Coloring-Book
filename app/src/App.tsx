@@ -1,66 +1,273 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { BookOpen, ShieldCheck, MessageCircleHeart } from "lucide-react";
+
+/* Fade-and-rise on scroll. CSS only animates when the visitor allows motion. */
+function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { el.classList.add("in"); return; }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`rv ${className}`}>{children}</div>;
+}
+
+const Scallop = ({ color = "var(--paper)" }: { color?: string }) => (
+  <svg className="scallop" style={{ color }} viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 36V18c25 0 25-18 50-18s25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18V36z" />
+  </svg>
+);
+
+function ColorReveal() {
+  const [pos, setPos] = useState(50);
+  return (
+    <figure className="reveal" style={{ ["--pos" as string]: `${pos}%` }}>
+      <div className="reveal-frame">
+        <img src="/img/page-joseph.webp" alt="A coloring page of Joseph and Mary walking with a donkey and a lamb, as line art." width="734" height="956" />
+        <img className="color" src="/img/page-joseph-colored.webp" alt="" aria-hidden="true" width="734" height="956" />
+        <div className="handle" aria-hidden="true" />
+        <input
+          type="range" min={0} max={100} value={pos}
+          onChange={(e) => setPos(Number(e.target.value))}
+          aria-label="Slide to see the page colored in"
+        />
+      </div>
+      <figcaption>Slide to color it in. A page from our Advent book.</figcaption>
+    </figure>
+  );
+}
+
 const bands = [
-  { name: "Band B", ages: "Ages 4–5", note: "Big, simple pictures and a short story read aloud together." },
-  { name: "Band C", ages: "Ages 6–8", note: "Early readers: a longer story, verses and a small puzzle." },
-  { name: "Band D", ages: "Ages 9–11", note: "Deeper questions, richer pictures and more to think about." },
+  { id: "b", name: "Ages 4–5", color: "var(--band-b)", lead: "Big shapes and simple pictures.", points: ["A short story to read aloud together", "Large, easy-to-color pictures", "Little color challenges you can do side by side"] },
+  { id: "c", name: "Ages 6–8", color: "var(--band-c)", lead: "Early readers get a longer story.", points: ["Short sentences a young reader can follow", "More detail in the pictures", "A color challenge on each page"] },
+  { id: "d", name: "Ages 9–11", color: "var(--band-d)", lead: "More to look at and more to think about.", points: ["Richer pictures with finer detail", "Questions that go a little deeper", "A story that grows with your child"] },
 ];
 
-const steps = [
-  { title: "A new story every month", text: "Each month's book follows one Bible story or parable, with pictures to color on every page." },
-  { title: "Scan the QR code", text: "The app plays the story aloud with its verses, and gives parents ideas for talking about it together." },
-  { title: "Grow with your child", text: "Books match your child's age and reading level, and go deeper as they grow." },
-];
+function Bands() {
+  const [i, setI] = useState(0);
+  const b = bands[i];
+  return (
+    <>
+      <div className="tabs" role="tablist" aria-label="Age bands">
+        {bands.map((x, n) => (
+          <button
+            key={x.id} role="tab" id={`tab-${x.id}`} className="tab" style={{ ["--c" as string]: x.color }}
+            aria-selected={i === n} aria-controls="band-panel" tabIndex={i === n ? 0 : -1}
+            onClick={() => setI(n)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") setI((i + 1) % bands.length);
+              if (e.key === "ArrowLeft") setI((i + bands.length - 1) % bands.length);
+            }}
+          >{x.name}</button>
+        ))}
+      </div>
+      <div className="panel" id="band-panel" role="tabpanel" aria-labelledby={`tab-${b.id}`} style={{ ["--c" as string]: b.color }}>
+        <span className="chip">{b.name}</span>
+        <h3>{b.lead}</h3>
+        <ul>{b.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="note" style={{ marginTop: 16 }}>Every age band tells the same story each month, so the whole family can talk about it together.</p>
+      </div>
+    </>
+  );
+}
+
+type Status = { kind: "idle" } | { kind: "busy" } | { kind: "ok"; text: string } | { kind: "err"; text: string };
+
+function Waitlist() {
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  const live = Boolean(url && key);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    if (f.get("company")) return; // honeypot
+    if (!live) { setStatus({ kind: "err", text: "The waitlist isn't open yet. Please check back in January 2027." }); return; }
+    setStatus({ kind: "busy" });
+    try {
+      const res = await fetch(`${url}/rest/v1/waitlist_signups`, {
+        method: "POST",
+        headers: { apikey: key!, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ email: String(f.get("email")).trim().toLowerCase(), age_band: f.get("age_band"), source: "site" }),
+      });
+      if (res.ok) setStatus({ kind: "ok", text: "You're on the list. We'll email you when the waitlist opens." });
+      else if (res.status === 409) setStatus({ kind: "ok", text: "You're already on the list. Thank you!" });
+      else setStatus({ kind: "err", text: "Something went wrong. Please try again in a moment." });
+    } catch {
+      setStatus({ kind: "err", text: "We couldn't reach the server. Please try again." });
+    }
+  }
+
+  return (
+    <form className="card" onSubmit={onSubmit} aria-describedby="wl-note">
+      <div className="hp" aria-hidden="true"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
+      <div>
+        <label htmlFor="email">Parent or guardian email</label>
+        <input id="email" name="email" type="email" required autoComplete="email" />
+      </div>
+      <div>
+        <label htmlFor="age">Your child's age band</label>
+        <select id="age" name="age_band" required defaultValue="">
+          <option value="" disabled>Choose one</option>
+          <option value="4-5">Ages 4–5</option>
+          <option value="6-8">Ages 6–8</option>
+          <option value="9-11">Ages 9–11</option>
+          <option value="other">Another age</option>
+        </select>
+      </div>
+      <label className="consent" style={{ fontWeight: 600 }}>
+        <input type="checkbox" name="consent" required />
+        <span>I'm a parent or guardian (18 or older), and I'd like email updates about Palette &amp; Promise. I can unsubscribe at any time.</span>
+      </label>
+      <button className="btn" type="submit" disabled={status.kind === "busy"}>
+        {status.kind === "busy" ? "Sending…" : "Join the waitlist"}
+      </button>
+      <div aria-live="polite">
+        {status.kind === "ok" && <p className="msg ok">{status.text}</p>}
+        {status.kind === "err" && <p className="msg err">{status.text}</p>}
+      </div>
+      <p className="note" id="wl-note">For parents only. We never ask for a child's name or details here.</p>
+    </form>
+  );
+}
 
 export default function App() {
   return (
     <>
-      <header className="hero">
-        <p className="eyebrow">Palette &amp; Promise</p>
-        <h1>From crayons to crowns</h1>
-        <p className="lede">
-          A monthly Bible-story coloring book, mailed to your home. Every book has a story, the verses behind it,
-          and pictures made for your child's age.
-        </p>
-        <a className="button" href="#waitlist">Join the waitlist</a>
-      </header>
+      <a className="skip" href="#main">Skip to content</a>
 
-      <main>
-        <section>
-          <h2>How it works</h2>
-          <div className="grid">
-            {steps.map((s) => (
-              <article key={s.title} className="card">
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
+      <div className="top">
+        <div className="wrap">
+          <nav className="nav" aria-label="Main">
+            <a className="mark" href="#top" aria-label="Palette & Promise, home">
+              Palette &amp; Promise
+              <div className="dots" aria-hidden="true">
+                {["#e8725a", "#ffc93c", "#2fa38f", "#5b8fd6", "#a56bc4"].map((c) => <i key={c} style={{ background: c }} />)}
+              </div>
+            </a>
+            <a className="btn sun" href="#waitlist">Join the waitlist</a>
+          </nav>
+          <header className="hero" id="top">
+            <div>
+              <p className="eyebrow" style={{ color: "var(--sun)" }}>A monthly Bible-story coloring book</p>
+              <h1>From crayons <em className="underline">to crowns.</em></h1>
+              <p className="lede">A Bible story to color every month, with the verses behind it and an app to share it together.</p>
+              <a className="btn sun" href="#waitlist">Join the waitlist</a>
+              <p className="fine">Waitlist opens January 2027. First books ship spring 2027.</p>
+            </div>
+            <ColorReveal />
+          </header>
+        </div>
+        <Scallop />
+      </div>
+
+      <main id="main">
+        <section aria-labelledby="how">
+          <div className="wrap">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--primary)" }}>How it works</p>
+              <h2 id="how">One story. One book. Every month.</h2>
+              <p className="sub">Each month's book follows one Bible story or parable. Your child colors. You read and talk together.</p>
+            </Reveal>
+            <div className="steps">
+              {[
+                { t: "A new book arrives", p: "A story to read and a picture to color on every page, matched to your child's age." },
+                { t: "Scan the QR code", p: "The app reads the story aloud, shows the verses behind it, and gives you ideas for talking about it." },
+                { t: "Grow together", p: "Each month goes a little deeper, so the story grows as your child does." },
+              ].map((s) => (
+                <Reveal key={s.t}>
+                  <article className="step">
+                    <h3>{s.t}</h3>
+                    <p>{s.p}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section>
-          <h2>Made for your child's age</h2>
-          <p className="muted">We launch with three age bands. Every band tells the same story each month.</p>
-          <div className="grid">
-            {bands.map((b) => (
-              <article key={b.name} className="card">
-                <p className="eyebrow">{b.ages}</p>
-                <h3>{b.name}</h3>
-                <p>{b.note}</p>
-              </article>
-            ))}
+        <section className="alt" aria-labelledby="inside">
+          <div className="wrap">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--primary)" }}>A peek inside</p>
+              <h2 id="inside">Pages made to be colored.</h2>
+              <p className="sub">Clear lines, big spaces and a color challenge on every page. These pages are from our Advent book, The Christmas Story.</p>
+            </Reveal>
+            <div className="pages">
+              {[
+                { src: "/img/page-angel.webp", alt: "Coloring page: an angel visits Mary." },
+                { src: "/img/page-dream.webp", alt: "Coloring page: Joseph dreams of the baby Jesus." },
+                { src: "/img/page-promise.webp", alt: "Coloring page: Joseph holds a scroll with the promise of Jesus." },
+              ].map((p) => (
+                <Reveal key={p.src}><div className="paper"><img src={p.src} alt={p.alt} width="730" height="950" loading="lazy" /></div></Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section id="waitlist" className="waitlist">
-          <h2>Join the waitlist</h2>
-          <p>
-            The waitlist opens in January 2027 and the first books ship in spring 2027. Pricing will be shared
-            when founding-member sign-up opens.
-          </p>
+        <section aria-labelledby="ages">
+          <div className="wrap">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--primary)" }}>Made for your child's age</p>
+              <h2 id="ages">Three bands to start.</h2>
+              <p className="sub">Pick the band that fits your child's age and reading level.</p>
+            </Reveal>
+            <Bands />
+          </div>
+        </section>
+
+        <section className="alt" aria-labelledby="parents">
+          <div className="wrap two">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--primary)" }}>For parents</p>
+              <h2 id="parents">Share the story, don't just hand it over.</h2>
+              <p className="sub">The app gives you simple ways to talk about each story, with questions that fit your child's age.</p>
+            </Reveal>
+            <Reveal>
+              <ul className="checks">
+                <li><MessageCircleHeart aria-hidden="true" /><span>Ideas for talking about the story together</span></li>
+                <li><BookOpen aria-hidden="true" /><span>The Bible verses behind every story</span></li>
+                <li><ShieldCheck aria-hidden="true" /><span>No child accounts and no child personal data</span></li>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="waitlist" id="waitlist" aria-labelledby="wl">
+          <div className="wrap">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--sun)" }}>Be first to know</p>
+              <h2 id="wl">Join the waitlist.</h2>
+              <p className="sub">The waitlist opens in January 2027 and the first books ship in spring 2027. Leave your email and we'll tell you when it's time.</p>
+            </Reveal>
+            <Waitlist />
+          </div>
+        </section>
+
+        <section aria-labelledby="faq">
+          <div className="wrap read">
+            <h2 id="faq" style={{ marginBottom: 24 }}>Questions</h2>
+            <details><summary>When will the books ship?</summary><p>The first books ship in spring 2027, to the United States and in English. We'll share more when the waitlist opens.</p></details>
+            <details><summary>How do I choose my child's band?</summary><p>Start with your child's age. If they read above or below their age, pick the band that fits their reading level.</p></details>
+            <details><summary>What does the app do?</summary><p>Scan the QR code in the book to hear the story read aloud, see the verses behind it, and get ideas for talking about it as a family.</p></details>
+            <details><summary>Do you collect my child's information?</summary><p>No. The waitlist is for parents and asks only for an email address and an age band.</p></details>
+            <details><summary>Who makes Palette &amp; Promise?</summary><p>Palette &amp; Promise is a project of BroCo Apps LLC.</p></details>
+          </div>
         </section>
       </main>
 
       <footer>
-        <p>Palette &amp; Promise: from crayons to crowns. A BroCo Apps LLC project.</p>
+        <div className="wrap">
+          <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
+          <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
+        </div>
       </footer>
     </>
   );
