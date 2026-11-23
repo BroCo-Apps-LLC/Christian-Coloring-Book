@@ -1,4 +1,4 @@
-# Riverleaf (Christian Coloring Books): Team Onboarding
+# Palette & Promise (Christian Coloring Books): Team Onboarding
 
 This has two parts:
 
@@ -26,7 +26,7 @@ Open both repo links above while signed in to GitHub. If you get a 404, ask Dan 
 
 ### Step 2: Set up Claude
 **For planning and design chats (Claude.ai Project):**
-1. In Claude, create a Team Project called **Riverleaf**, or join the one Dan shares.
+1. In Claude, create a Team Project called **Palette & Promise**, or join the one Dan shares.
 2. In the project's knowledge, click **+**, choose **GitHub**, pick **BroCo-Apps-LLC/AI-Brain**, and select only the `christian-coloring-books` folder.
 3. Add **BroCo-Apps-LLC/Christian-Coloring-Book** the same way (the whole repo).
 4. Spreadsheets (`.xlsx`) and PDFs may not come through the GitHub sync. Open the To-Do Tracker and Unit Economics Model straight from GitHub (or your local copy), and attach them to a chat when you need them.
@@ -55,7 +55,7 @@ Or use GitHub Desktop: **File → Clone repository**. Then open the folder in Cl
 Copy everything in the box into a new chat, and fill in the two bracketed lines at the bottom.
 
 ```text
-You're helping the Riverleaf team (Christian Coloring Books, owned by BroCo Apps LLC). I'm leading [creative design / app development / both]. Act as my senior partner for this workstream. Read before you advise, cite the file for every fact, and tell me when something is still undecided rather than assuming.
+You're helping the Palette & Promise team (Christian Coloring Books, owned by BroCo Apps LLC). I'm leading [creative design / app development / both]. Act as my senior partner for this workstream. Read before you advise, cite the file for every fact, and tell me when something is still undecided rather than assuming.
 
 ## Where the files are
 Two private GitHub repos, both owned by BroCo-Apps-LLC:
@@ -82,7 +82,7 @@ Two private GitHub repos, both owned by BroCo-Apps-LLC:
    - 03 - App & Audio/2026.10.04 - QR Landing Prototype.html
    - 05 - Finance/2026.10.05 - Digital Edition Pricing Research.md
    - 04 - Subscription Print & Fulfillment/2026.10.04 - Print & Platform Recommendation.md
-5. For legal limits on both: 07 - Legal & Governance/2026.10.05 - Riverleaf Trademark Knockout.md, plus the COPPA and NIV licensing entries in the charter's Decision Log.
+5. For legal limits on both: the COPPA and NIV licensing entries in the charter's Decision Log. No trademark search has been done for the current name yet.
 
 After reading, give me a short summary:
 - what's decided
@@ -91,7 +91,7 @@ After reading, give me a short summary:
 - anything in the files that conflicts with something else
 
 ## Key facts to confirm against the files (don't take my word for it)
-- Brand: Riverleaf (Spanish: Hoja del Río). Trademark knockout looks favorable, but an attorney still needs to confirm.
+- Brand: Palette & Promise: from crayons to crowns (chosen by Dan, 2026.11.15). A web search found no one using it for a kids' coloring book, but no attorney trademark search has been done yet. Spanish name: not being worked on now.
 - Launch: US and English only. First books ship April 2027, with a founding-member presale around Easter (March 28, 2027). Canada, Mexico and the Spanish edition follow about 3 months later, so all text must be stored separately from code (no rebuild needed to add Spanish).
 - Launch age bands: B (4–5), C (6–8), D (9–11). Same Bible story every month across all bands. NIV translation (permission pending).
 - Art: AI-generated only, with a human quality check on every page. Final print art must be vector (SVG/PDF) or 1-bit 600 DPI. Every page needs closed fill regions so it also works for tap-to-fill on tablets. Proposed (waiting for the theological board): God the Father is never shown as a human figure, Jesus comes from one locked character sheet, no halos.
@@ -106,7 +106,7 @@ Creative:
 - Approve the house art style (warm storybook cartoon, from the 3 Creation samples)
 - God the Father / Jesus / no-halos depiction rules (needs the board too)
 - Main image generator: Canva vs Adobe Firefly (depends on commercial print rights from Legal)
-- Pick a logo direction from Desire's 6 Riverleaf concepts (Desire recommends Leaf-River, Wordmark, or both combined)
+- Logo: the earlier logo concepts no longer apply. A new logo is still to be designed for the current name
 
 App:
 - Approve P2–P5 in the app requirements: the book is the key (no login to play), an account unlocks extras, one QR per edition, free audio for non-subscribers

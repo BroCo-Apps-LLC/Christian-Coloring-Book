@@ -1,6 +1,8 @@
-# Riverleaf Pro Forma & Project Summary (team briefing)
+# Palette & Promise Pro Forma & Project Summary (team briefing)
 
-**Date:** 2026.10.14 · **Interactive page:** https://claude.ai/artifact/QPnAJPDEtfqZM9Rs3XAfre (a standalone copy is in `2026-10-14-riverleaf-pro-forma-summary.html`)
+> **Brand name updated 2026.11.16.** The project is now **Palette & Promise: from crayons to crowns** (chosen 2026.11.15). Only the name changed since this summary was built on 2026.10.14. The numbers, assumptions and prices below are unchanged. The interactive page linked below was not regenerated and may still show an older name.
+
+**Date:** 2026.10.14 · **Interactive page:** https://claude.ai/artifact/QPnAJPDEtfqZM9Rs3XAfre (a standalone copy is in `2026-10-14-palette-promise-pro-forma-summary.html`)
 **Built from:** Charter v0.11, Unit Economics Model v5, WS1–WS7 files. Prices are the v3 proposal (not yet approved, T01).
 
 ## Product
