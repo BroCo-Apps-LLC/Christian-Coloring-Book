@@ -5,7 +5,7 @@
 The code for the Christian Coloring Book (app/site), plus a pointer to where the artwork lives.
 
 ## Layout
-- **app/**: application code. Scaffold it with the house stack (Vite + React, plus Capacitor if it ships to iOS/Android) once the scope is set.
+- **app/**: the Palette & Promise website (Vite + React + TypeScript). Vercel deploys it from `main` with root directory `app`. Add Capacitor later only if it ships to iOS/Android.
 - **docs/**: product notes, page list and print specs.
 - **artwork/**: **not stored in git.** See `artwork/README.md` for the source-art location.
 
