@@ -81,24 +81,28 @@ type Status = { kind: "idle" } | { kind: "busy" } | { kind: "ok"; text: string }
 
 function Waitlist() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-  const live = Boolean(url && key);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    if (f.get("company")) return; // honeypot
-    if (!live) { setStatus({ kind: "err", text: "The waitlist isn't open yet. Please check back in January 2027." }); return; }
     setStatus({ kind: "busy" });
     try {
-      const res = await fetch(`${url}/rest/v1/waitlist_signups`, {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
-        headers: { apikey: key!, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ email: String(f.get("email")).trim().toLowerCase(), age_band: f.get("age_band"), source: "site" }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: String(f.get("email")).trim().toLowerCase(),
+          age_band: f.get("age_band"),
+          consent: f.get("consent") === "on",
+          company: f.get("company"),
+        }),
       });
-      if (res.ok) setStatus({ kind: "ok", text: "You're on the list. We'll email you when the waitlist opens." });
-      else if (res.status === 409) setStatus({ kind: "ok", text: "You're already on the list. Thank you!" });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.confirm) setStatus({ kind: "ok", text: "Almost there. Check your email and tap the link to confirm." });
+      else if (res.ok && j.already) setStatus({ kind: "ok", text: "You're already on the list. Thank you!" });
+      else if (res.ok) setStatus({ kind: "ok", text: "You're on the list. We'll email you when the waitlist opens." });
+      else if (res.status === 503) setStatus({ kind: "err", text: "The waitlist isn't open yet. Please check back in January 2027." });
+      else if (res.status === 400) setStatus({ kind: "err", text: "Please check your email address and the boxes above." });
       else setStatus({ kind: "err", text: "Something went wrong. Please try again in a moment." });
     } catch {
       setStatus({ kind: "err", text: "We couldn't reach the server. Please try again." });
