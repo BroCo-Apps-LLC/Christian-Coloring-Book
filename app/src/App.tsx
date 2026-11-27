@@ -150,8 +150,8 @@ export default function App() {
       <div className="top">
         <div className="wrap">
           <nav className="nav" aria-label="Main">
-            <a href="#top" aria-label="Palette & Promise, home" style={{ display: "inline-flex", alignItems: "center", background: "var(--paper)", borderRadius: 14, padding: "6px 12px", lineHeight: 0 }}>
-              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" style={{ height: 52, width: "auto", maxWidth: "58vw", objectFit: "contain" }} />
+            <a className="logo" href="#top" aria-label="Palette & Promise, home">
+              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" />
             </a>
             <a className="btn sun" href="#waitlist">Join the waitlist</a>
           </nav>
