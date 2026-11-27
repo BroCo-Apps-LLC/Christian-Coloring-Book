@@ -150,11 +150,8 @@ export default function App() {
       <div className="top">
         <div className="wrap">
           <nav className="nav" aria-label="Main">
-            <a className="mark" href="#top" aria-label="Palette & Promise, home">
-              Palette &amp; Promise
-              <div className="dots" aria-hidden="true">
-                {["#e8725a", "#ffc93c", "#2fa38f", "#5b8fd6", "#a56bc4"].map((c) => <i key={c} style={{ background: c }} />)}
-              </div>
+            <a href="#top" aria-label="Palette & Promise, home" style={{ display: "inline-flex", alignItems: "center", background: "var(--paper)", borderRadius: 14, padding: "6px 12px", lineHeight: 0 }}>
+              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" style={{ height: 52, width: "auto", maxWidth: "58vw", objectFit: "contain" }} />
             </a>
             <a className="btn sun" href="#waitlist">Join the waitlist</a>
           </nav>
