@@ -163,8 +163,8 @@ export default function App() {
               <p className="eyebrow" style={{ color: "var(--sun)" }}>A monthly Bible-story coloring book</p>
               <h1>From crayons <em className="underline">to crowns.</em></h1>
               <p className="lede">A Bible story to color every month, with the verses behind it and an app to share it together.</p>
-              <a className="btn sun" href="#waitlist">Join the waitlist</a>
-              <p className="fine">Waitlist opens January 2027. First books ship spring 2027.</p>
+              <a className="btn sun" href="#books">Get the Advent books</a>
+              <p className="fine">Our Advent coloring books are on Amazon now. Monthly books are coming soon.</p>
             </div>
             <ColorReveal />
           </header>
@@ -173,6 +173,34 @@ export default function App() {
       </div>
 
       <main id="main">
+        <section className="alt" id="books" aria-labelledby="buy">
+          <div className="wrap">
+            <Reveal>
+              <p className="eyebrow" style={{ color: "var(--primary)" }}>Available now on Amazon</p>
+              <h2 id="buy">The Christmas Story: An Advent Coloring Book.</h2>
+              <p className="sub">One page a day from December 1 to 25, from the angel's visit to Mary to the baby in the manger. Started late? Catch up any day. $11.99 on Amazon.</p>
+            </Reveal>
+            <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", alignItems: "center", marginTop: 40 }}>
+              <Reveal>
+                <div className="paper" style={{ maxWidth: 300, margin: "0 auto" }}>
+                  <img src="/img/cover-front.webp" alt="Cover of The Christmas Story: An Advent Coloring Book" width="690" height="900" loading="lazy" />
+                </div>
+              </Reveal>
+              {[
+                { t: "Ages 5 to 8", p: "Simple scenes and short, easy-to-read story text.", href: "https://www.amazon.com/dp/B0HSHJ8765" },
+                { t: "Ages 9 to 11", p: "More detailed scenes and fuller story text.", href: "https://www.amazon.com/dp/B0HS651VSC" },
+              ].map((b) => (
+                <Reveal key={b.t}>
+                  <article style={{ background: "var(--card)", border: "2px solid var(--line)", borderRadius: 20, padding: 28, boxShadow: "var(--shadow)" }}>
+                    <h3>{b.t}</h3>
+                    <p style={{ margin: "8px 0 20px" }}>{b.p}</p>
+                    <a className="btn" href={b.href} target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
         <section aria-labelledby="how">
           <div className="wrap">
             <Reveal>
@@ -249,7 +277,7 @@ export default function App() {
             <Reveal>
               <p className="eyebrow" style={{ color: "var(--sun)" }}>Be first to know</p>
               <h2 id="wl">Join the waitlist.</h2>
-              <p className="sub">The waitlist opens in January 2027 and the first books ship in spring 2027. Leave your email and we'll tell you when it's time.</p>
+              <p className="sub">Monthly books are on the way. Leave your email and we'll tell you when it's time.</p>
             </Reveal>
             <Waitlist />
           </div>
@@ -258,7 +286,7 @@ export default function App() {
         <section aria-labelledby="faq">
           <div className="wrap read">
             <h2 id="faq" style={{ marginBottom: 24 }}>Questions</h2>
-            <details><summary>When will the books ship?</summary><p>The first books ship in spring 2027, to the United States and in English. We'll share more when the waitlist opens.</p></details>
+            <details><summary>Where can I buy a book now?</summary><p>Our Advent coloring book, The Christmas Story, is on Amazon in two editions: <a href="https://www.amazon.com/dp/B0HSHJ8765" target="_blank" rel="noopener noreferrer">ages 5 to 8</a> and <a href="https://www.amazon.com/dp/B0HS651VSC" target="_blank" rel="noopener noreferrer">ages 9 to 11</a>. Monthly books are coming soon. Join the waitlist and we'll tell you when they're ready.</p></details>
             <details><summary>How do I choose my child's band?</summary><p>Start with your child's age. If they read above or below their age, pick the band that fits their reading level.</p></details>
             <details><summary>What does the app do?</summary><p>Scan the QR code in the book to hear the story read aloud, see the verses behind it, and get ideas for talking about it as a family.</p></details>
             <details><summary>Do you collect my child's information?</summary><p>No. The waitlist is for parents and asks only for an email address and an age band.</p></details>
