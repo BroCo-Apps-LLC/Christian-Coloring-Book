@@ -180,6 +180,7 @@ export default function ChristmasPage() {
       <footer>
         <div className="wrap">
           <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
+          <p><a href="/">Home</a> · <a href="/#waitlist">Join the waitlist</a></p>
           <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
         </div>
       </footer>

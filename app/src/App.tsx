@@ -148,6 +148,10 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
 
       <div className="top">
+        <a className="announce" href="/christmas">
+          <span><strong>New:</strong> a free day-by-day family guide for The Christmas Story.</span>
+          <span className="announce-go">Open the guide <span aria-hidden="true">→</span></span>
+        </a>
         <div className="wrap">
           <nav className="nav" aria-label="Main">
             <a className="logo" href="#top" aria-label="Palette & Promise, home">
@@ -160,7 +164,10 @@ export default function App() {
               <p className="eyebrow" style={{ color: "var(--sun)" }}>A monthly Bible-story coloring book</p>
               <h1>From crayons <em className="underline">to crowns.</em></h1>
               <p className="lede">A Bible story to color every month, with the verses behind it and an app to share it together.</p>
-              <a className="btn sun" href="#books">Get the Advent books</a>
+              <div className="herobtns">
+                <a className="btn sun" href="#books">Get the Advent books</a>
+                <a className="btn ghost" href="/christmas">Free Christmas family guide</a>
+              </div>
               <p className="fine">Our Advent coloring books are on Amazon now. Monthly books are coming soon.</p>
             </div>
             <ColorReveal />
@@ -299,6 +306,7 @@ export default function App() {
       <footer>
         <div className="wrap">
           <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
+          <p><a href="/christmas">The Christmas Story family guide</a> · <a href="/#waitlist">Join the waitlist</a></p>
           <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
         </div>
       </footer>
