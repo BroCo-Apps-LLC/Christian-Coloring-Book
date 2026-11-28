@@ -196,6 +196,9 @@ export default function App() {
                 </Reveal>
               ))}
             </div>
+            <Reveal>
+              <p className="sub" style={{ marginTop: 32 }}>Already have the book? Use our free <a href="/christmas">day-by-day family companion</a>: the Bible reading, a question to talk about, and a short prayer for every day.</p>
+            </Reveal>
           </div>
         </section>
         <section aria-labelledby="how">
@@ -286,6 +289,7 @@ export default function App() {
             <details><summary>Where can I buy a book now?</summary><p>Our Advent coloring book, The Christmas Story, is on Amazon in two editions: <a href="https://www.amazon.com/dp/B0HSHJ8765" target="_blank" rel="noopener noreferrer">ages 5 to 8</a> and <a href="https://www.amazon.com/dp/B0HS651VSC" target="_blank" rel="noopener noreferrer">ages 9 to 11</a>. Monthly books are coming soon. Join the waitlist and we'll tell you when they're ready.</p></details>
             <details><summary>How do I choose my child's band?</summary><p>Start with your child's age. If they read above or below their age, pick the band that fits their reading level.</p></details>
             <details><summary>What does the app do?</summary><p>Scan the QR code in the book to hear the story read aloud, see the verses behind it, and get ideas for talking about it as a family.</p></details>
+            <details><summary>Is there a guide for the Advent book?</summary><p>Yes. Our free <a href="/christmas">Christmas Story family companion</a> has the Bible reading, a question to talk about and a short prayer for each of the 25 days and the 6 bonus pages, for both editions. No sign-up needed.</p></details>
             <details><summary>Do you collect my child's information?</summary><p>No. The waitlist is for parents and asks only for an email address and an age band.</p></details>
             <details><summary>Who makes Palette &amp; Promise?</summary><p>Palette &amp; Promise is a project of BroCo Apps LLC.</p></details>
           </div>
