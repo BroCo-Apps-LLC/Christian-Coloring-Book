@@ -1,1 +1,7 @@
-{ "framework": "vite" }
+{
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/christmas", "destination": "/index.html" },
+    { "source": "/christmas/", "destination": "/index.html" }
+  ]
+}

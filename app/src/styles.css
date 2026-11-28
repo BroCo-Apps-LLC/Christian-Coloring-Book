@@ -173,3 +173,41 @@ footer a { color: var(--sun); }
   .logo img { height: 34px; }
   .nav .btn { min-height: 40px; padding: 0 16px; font-size: .9rem; }
 }
+
+/* Christmas companion page (/christmas) */
+.xhero { padding-bottom: 72px; }
+.xhero h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); }
+.xhero .lede { max-width: 40ch; }
+.xhero .lede strong { color: var(--paper); }
+.xcover { max-width: 260px; margin: 0 auto; transform: rotate(2deg); }
+.xsteps { margin: 20px 0 0; padding-left: 1.4em; display: grid; gap: 10px; max-width: 62ch; color: var(--ink-soft); }
+.xsteps strong { color: var(--ink); }
+.edition { margin-top: 32px; }
+.tab[aria-checked="true"] { color: #fff; border-color: transparent; background: var(--c); }
+.xhow { padding-bottom: 48px !important; }
+.daynav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.daynav a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 2px solid var(--line); color: var(--ink); font-family: var(--display); font-weight: 600; text-decoration: none; }
+.daynav a:hover { border-color: var(--ink); }
+.daynav a.cur { background: var(--sun); border-color: var(--sun); }
+.daylist { display: grid; gap: 20px; margin-top: 32px; }
+.daycard { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); scroll-margin-top: 16px; display: grid; gap: 18px; min-width: 0; }
+.daycard.today { border: 3px solid var(--sun); }
+.daylabel { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--primary); display: flex; gap: 10px; align-items: center; }
+.todaychip { background: var(--sun); color: var(--navy); border-radius: 999px; padding: 1px 10px; letter-spacing: .06em; }
+.daycard h3 { margin-top: 6px; font-size: 1.35rem; }
+.refs { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; color: var(--ink-soft); }
+.refs svg { flex: none; margin-top: 4px; color: var(--band-c); }
+.refs a { font-weight: 700; }
+.promise { margin-top: 10px; background: var(--paper); border-radius: 12px; padding: 10px 14px; font-size: .98rem; }
+.verse { margin: 12px 0 0; padding: 12px 16px; border-left: 5px solid var(--sun); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 1.1rem; }
+.verse cite { display: block; font-style: normal; font-size: .9rem; color: var(--ink-soft); margin-top: 6px; }
+.dayrows { display: grid; gap: 14px; border-top: 1px dashed var(--line); padding-top: 16px; }
+.dayrows > div { display: flex; gap: 12px; align-items: flex-start; }
+.dayrows svg { flex: none; margin-top: 3px; color: var(--primary); }
+.xchecks { color: var(--paper); }
+.xchecks svg { color: var(--sun); }
+.buyrow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+@media (min-width: 860px) {
+  .xhero { grid-template-columns: 1.4fr .6fr; }
+  .daylist { grid-template-columns: 1fr 1fr; }
+}
