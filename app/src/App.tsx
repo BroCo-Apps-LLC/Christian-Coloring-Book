@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { BookOpen, ShieldCheck, MessageCircleHeart, Headphones } from "lucide-react";
 import { AnnounceBar, SiteHeader, SiteFooter, Scallop } from "./components/Site";
+import { WAITLIST_BANDS } from "./ageBands";
 
 const AMAZON = {
   young: "https://www.amazon.com/dp/B0HSHJ8765",
@@ -50,9 +51,9 @@ function Waitlist() {
         <label htmlFor="age">Your child's age band</label>
         <select id="age" name="age_band" required defaultValue="">
           <option value="" disabled>Choose one</option>
-          <option value="4-5">Ages 4–5</option>
-          <option value="6-8">Ages 6–8</option>
-          <option value="9-11">Ages 9–11</option>
+          {WAITLIST_BANDS.map((b) => (
+            <option key={b.id} value={b.id}>Ages {b.ages}{b.status === "development" ? " (coming later)" : ""}</option>
+          ))}
           <option value="other">Another age</option>
         </select>
       </div>
@@ -87,7 +88,7 @@ export default function App() {
                   <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 40 2, 70 16, 110 8 S 190 3, 230 10 S 280 12, 297 6" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></svg>
                 </span>
               </h1>
-              <p className="lead">Coloring books for kids ages 5 to 11 that bring Scripture to life, one story and one picture at a time.</p>
+              <p className="lead">Bible-story coloring books for kids that bring Scripture to life, one story and one picture at a time.</p>
               <div className="cta">
                 <a className="btn" href="#books">See our books</a>
                 <a className="btn alt" href="/christmas">Free Christmas family guide</a>

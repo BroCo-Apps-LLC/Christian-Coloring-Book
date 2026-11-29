@@ -4,7 +4,8 @@
 //   BREVO_LIST_ID            (required)  numeric id of the waitlist list
 //   BREVO_DOI_TEMPLATE_ID    (optional)  if set, sends a double opt-in confirmation email
 //   BREVO_DOI_REDIRECT_URL   (optional)  page shown after the parent confirms
-const BANDS = new Set(["4-5", "6-8", "9-11", "other"]);
+// Must match WAITLIST_BANDS in src/ageBands.ts (charter bands A–E) plus "other".
+const BANDS = new Set(["2-3", "4-5", "6-8", "9-11", "12-14", "other"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req, res) {
