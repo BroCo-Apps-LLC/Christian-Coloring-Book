@@ -1,81 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { BookOpen, ShieldCheck, MessageCircleHeart } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { BookOpen, ShieldCheck, MessageCircleHeart, Headphones } from "lucide-react";
+import { AnnounceBar, SiteHeader, SiteFooter, Scallop } from "./components/Site";
 
-/* Fade-and-rise on scroll. CSS only animates when the visitor allows motion. */
-function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) { el.classList.add("in"); return; }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-      { threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={`rv ${className}`}>{children}</div>;
-}
-
-const Scallop = ({ color = "var(--paper)" }: { color?: string }) => (
-  <svg className="scallop" style={{ color }} viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor" d="M0 36V18c25 0 25-18 50-18s25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18V36z" />
-  </svg>
-);
-
-function ColorReveal() {
-  const [pos, setPos] = useState(50);
-  return (
-    <figure className="reveal" style={{ ["--pos" as string]: `${pos}%` }}>
-      <div className="reveal-frame">
-        <img src="/img/page-joseph.webp" alt="A coloring page of Joseph and Mary walking with a donkey and a lamb, as line art." width="734" height="956" />
-        <img className="color" src="/img/page-joseph-colored.webp" alt="" aria-hidden="true" width="734" height="956" />
-        <div className="handle" aria-hidden="true" />
-        <input
-          type="range" min={0} max={100} value={pos}
-          onChange={(e) => setPos(Number(e.target.value))}
-          aria-label="Slide to see the page colored in"
-        />
-      </div>
-      <figcaption>Slide to color it in. A page from our Advent book.</figcaption>
-    </figure>
-  );
-}
-
-const bands = [
-  { id: "b", name: "Ages 4–5", color: "var(--band-b)", lead: "Big shapes and simple pictures.", points: ["A short story to read aloud together", "Large, easy-to-color pictures", "Little color challenges you can do side by side"] },
-  { id: "c", name: "Ages 6–8", color: "var(--band-c)", lead: "Early readers get a longer story.", points: ["Short sentences a young reader can follow", "More detail in the pictures", "A color challenge on each page"] },
-  { id: "d", name: "Ages 9–11", color: "var(--band-d)", lead: "More to look at and more to think about.", points: ["Richer pictures with finer detail", "Questions that go a little deeper", "A story that grows with your child"] },
-];
-
-function Bands() {
-  const [i, setI] = useState(0);
-  const b = bands[i];
-  return (
-    <>
-      <div className="tabs" role="tablist" aria-label="Age bands">
-        {bands.map((x, n) => (
-          <button
-            key={x.id} role="tab" id={`tab-${x.id}`} className="tab" style={{ ["--c" as string]: x.color }}
-            aria-selected={i === n} aria-controls="band-panel" tabIndex={i === n ? 0 : -1}
-            onClick={() => setI(n)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") setI((i + 1) % bands.length);
-              if (e.key === "ArrowLeft") setI((i + bands.length - 1) % bands.length);
-            }}
-          >{x.name}</button>
-        ))}
-      </div>
-      <div className="panel" id="band-panel" role="tabpanel" aria-labelledby={`tab-${b.id}`} style={{ ["--c" as string]: b.color }}>
-        <span className="chip">{b.name}</span>
-        <h3>{b.lead}</h3>
-        <ul>{b.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="note" style={{ marginTop: 16 }}>Every age band tells the same story each month, so the whole family can talk about it together.</p>
-      </div>
-    </>
-  );
-}
+const AMAZON = {
+  young: "https://www.amazon.com/dp/B0HSHJ8765",
+  older: "https://www.amazon.com/dp/B0HS651VSC",
+};
 
 type Status = { kind: "idle" } | { kind: "busy" } | { kind: "ok"; text: string } | { kind: "err"; text: string };
 
@@ -110,7 +40,7 @@ function Waitlist() {
   }
 
   return (
-    <form className="card" onSubmit={onSubmit} aria-describedby="wl-note">
+    <form className="wl-form" onSubmit={onSubmit} aria-describedby="wl-note">
       <div className="hp" aria-hidden="true"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
       <div>
         <label htmlFor="email">Parent or guardian email</label>
@@ -145,171 +75,166 @@ function Waitlist() {
 export default function App() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-
-      <div className="top">
-        <a className="announce" href="/christmas">
-          <span><strong>New:</strong> a free day-by-day family guide for The Christmas Story.</span>
-          <span className="announce-go">Open the guide <span aria-hidden="true">→</span></span>
-        </a>
-        <div className="wrap">
-          <nav className="nav" aria-label="Main">
-            <a className="logo" href="#top" aria-label="Palette & Promise, home">
-              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" />
-            </a>
-            <a className="btn sun" href="#waitlist">Join the waitlist</a>
-          </nav>
-          <header className="hero" id="top">
-            <div>
-              <p className="eyebrow" style={{ color: "var(--sun)" }}>A monthly Bible-story coloring book</p>
-              <h1>From crayons <em className="underline">to crowns.</em></h1>
-              <p className="lede">A Bible story to color every month, with the verses behind it and an app to share it together.</p>
-              <div className="herobtns">
-                <a className="btn sun" href="#books">Get the Advent books</a>
-                <a className="btn ghost" href="/christmas">Free Christmas family guide</a>
-              </div>
-              <p className="fine">Our Advent coloring books are on Amazon now. Monthly books are coming soon.</p>
-            </div>
-            <ColorReveal />
-          </header>
-        </div>
-        <Scallop />
-      </div>
+      <AnnounceBar />
+      <SiteHeader home />
 
       <main id="main">
-        <section className="alt" id="books" aria-labelledby="buy">
+        <div className="hero" id="top">
           <div className="wrap">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>Available now on Amazon</p>
-              <h2 id="buy">The Christmas Story: An Advent Coloring Book.</h2>
-              <p className="sub">One page a day from December 1 to 25, from the angel's visit to Mary to the baby in the manger. Started late? Catch up any day. $11.99 on Amazon.</p>
-            </Reveal>
-            <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", alignItems: "center", marginTop: 40 }}>
-              <Reveal>
-                <div className="paper" style={{ maxWidth: 300, margin: "0 auto" }}>
-                  <img src="/img/cover-front.webp" alt="Cover of The Christmas Story: An Advent Coloring Book" width="690" height="900" loading="lazy" />
+            <div>
+              <h1>Bible stories to read, color, and{" "}
+                <span className="scribble">share together
+                  <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 40 2, 70 16, 110 8 S 190 3, 230 10 S 280 12, 297 6" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></svg>
+                </span>
+              </h1>
+              <p className="lead">Coloring books for kids ages 5 to 11 that bring Scripture to life, one story and one picture at a time.</p>
+              <div className="cta">
+                <a className="btn" href="#books">See our books</a>
+                <a className="btn alt" href="/christmas">Free Christmas family guide</a>
+              </div>
+            </div>
+            <div className="hero-art">
+              <div className="blob" />
+              <img className="cover a" src="/img/cover-5-8.webp" alt="The Christmas Story Advent coloring book, Ages 5 to 8" width="640" height="828" />
+              <img className="cover b" src="/img/cover-9-11.webp" alt="The Christmas Story Advent coloring book, Ages 9 to 11" width="640" height="828" />
+              <div className="sticker" aria-hidden="true">25 days<br />of story<br />&amp; color</div>
+            </div>
+          </div>
+        </div>
+
+        <Scallop color="var(--blue)" />
+        <section id="books" className="band-blue" aria-labelledby="books-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="books-h">Our books</h2>
+              <p>Every book pairs a short, Scripture-based story with a full-page picture to color. Choose the edition that fits your child.</p>
+            </div>
+            <div className="books">
+              <article className="card">
+                <div className="advent">
+                  <div>
+                    <h3>The Christmas Story</h3>
+                    <p className="kicker">An Advent Coloring Book</p>
+                    <p className="desc">Walk through the true Christmas story from December 1 to 25. Each day has a story page and a picture to color, plus 6 bonus pages. Started late? Catch up any day.</p>
+                    <ul className="ticks">
+                      <li>25 days of story and color</li>
+                      <li>Scripture references on every page</li>
+                      <li>Read and color together</li>
+                    </ul>
+                    <div className="buy">
+                      <a className="btn" href={AMAZON.young} target="_blank" rel="noopener noreferrer">Ages 5–8 on Amazon</a>
+                      <a className="btn" href={AMAZON.older} target="_blank" rel="noopener noreferrer">Ages 9–11 on Amazon</a>
+                    </div>
+                    <p className="guide-link"><a href="/christmas">Free day-by-day family guide <span aria-hidden="true">→</span></a></p>
+                  </div>
+                  <div className="pair">
+                    <figure><img src="/img/cover-5-8.webp" alt="Ages 5 to 8 edition cover" width="640" height="828" loading="lazy" />Ages 5–8<br /><span>bold, simple lines</span></figure>
+                    <figure><img src="/img/cover-9-11.webp" alt="Ages 9 to 11 edition cover" width="640" height="828" loading="lazy" />Ages 9–11<br /><span>more detail</span></figure>
+                  </div>
                 </div>
-              </Reveal>
-              {[
-                { t: "Ages 5 to 8", p: "Simple scenes and short, easy-to-read story text.", href: "https://www.amazon.com/dp/B0HSHJ8765" },
-                { t: "Ages 9 to 11", p: "More detailed scenes and fuller story text.", href: "https://www.amazon.com/dp/B0HS651VSC" },
-              ].map((b) => (
-                <Reveal key={b.t}>
-                  <article style={{ background: "var(--card)", border: "2px solid var(--line)", borderRadius: 20, padding: 28, boxShadow: "var(--shadow)" }}>
-                    <h3>{b.t}</h3>
-                    <p style={{ margin: "8px 0 20px" }}>{b.p}</p>
-                    <a className="btn" href={b.href} target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
-                  </article>
-                </Reveal>
-              ))}
+              </article>
+
+              <article className="card soon">
+                <span className="ribbon">Coming soon</span>
+                <h3>In the Beginning</h3>
+                <p className="kicker">A Genesis Coloring Book</p>
+                <p className="desc">Explore the creation story from the first day to the garden of Eden, in 15 stories with pictures to color. Ages 5–8 and 9–11.</p>
+                <svg viewBox="0 0 400 200" role="img" aria-label="A sunrise over water drawn in crayon colors">
+                  <rect width="400" height="200" fill="#fde3a0" />
+                  <circle cx="200" cy="140" r="78" fill="#f9bfd0" />
+                  <circle cx="200" cy="140" r="54" fill="#fff6d6" />
+                  <g stroke="#4f2a1d" strokeWidth="3" strokeLinecap="round" fill="none">
+                    <path d="M200 40 V22 M268 62 L281 49 M132 62 L119 49 M300 112 H320 M100 112 H80" />
+                  </g>
+                  <rect y="140" width="400" height="60" fill="#b9dcf7" />
+                  <path d="M0 158 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+                  <path d="M0 182 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d9c8f0" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+                <a className="btn alt" href="#waitlist">Tell me when it's out</a>
+              </article>
             </div>
-            <Reveal>
-              <p className="sub" style={{ marginTop: 32 }}>Already have the book? Use our free <a href="/christmas">day-by-day family companion</a>: the Bible reading, a question to talk about, and a short prayer for every day.</p>
-            </Reveal>
           </div>
         </section>
-        <section aria-labelledby="how">
+
+        <section id="how" aria-labelledby="how-h">
           <div className="wrap">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>How it works</p>
-              <h2 id="how">One story. One book. Every month.</h2>
-              <p className="sub">Each month's book follows one Bible story or parable. Your child colors. You read and talk together.</p>
-            </Reveal>
+            <div className="sec-head">
+              <h2 id="how-h">Ten quiet minutes, one story a day</h2>
+              <p>No prep needed. The book works on its own, and a free <a href="/christmas">family guide online</a> adds a question and a prayer for each day.</p>
+            </div>
             <div className="steps">
-              {[
-                { t: "A new book arrives", p: "A story to read and a picture to color on every page, matched to your child's age." },
-                { t: "Scan the QR code", p: "The app reads the story aloud, shows the verses behind it, and gives you ideas for talking about it." },
-                { t: "Grow together", p: "Each month goes a little deeper, so the story grows as your child does." },
-              ].map((s) => (
-                <Reveal key={s.t}>
-                  <article className="step">
-                    <h3>{s.t}</h3>
-                    <p>{s.p}</p>
-                  </article>
-                </Reveal>
-              ))}
+              <div className="step"><div className="n">1</div><h3>Read the story</h3><p>Each day opens with a short story and its Scripture reference, written to be read aloud.</p></div>
+              <div className="step"><div className="n">2</div><h3>Color the picture</h3><p>A full-page picture follows, so little hands have something to do while big ideas sink in.</p></div>
+              <div className="step"><div className="n">3</div><h3>Talk about it</h3><p>Coloring opens the door to questions. Ask what they noticed and what they wonder about.</p></div>
             </div>
           </div>
         </section>
 
-        <section className="alt" aria-labelledby="inside">
-          <div className="wrap">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>A peek inside</p>
-              <h2 id="inside">Pages made to be colored.</h2>
-              <p className="sub">Clear lines, big spaces and a color challenge on every page. These pages are from our Advent book, The Christmas Story.</p>
-            </Reveal>
-            <div className="pages">
-              {[
-                { src: "/img/page-angel.webp", alt: "Coloring page: an angel visits Mary." },
-                { src: "/img/page-dream.webp", alt: "Coloring page: Joseph dreams of the baby Jesus." },
-                { src: "/img/page-promise.webp", alt: "Coloring page: Joseph holds a scroll with the promise of Jesus." },
-              ].map((p) => (
-                <Reveal key={p.src}><div className="paper"><img src={p.src} alt={p.alt} width="730" height="950" loading="lazy" /></div></Reveal>
-              ))}
+        <Scallop color="var(--lilac)" />
+        <section className="band-lilac" aria-labelledby="inside-h">
+          <div className="wrap inside">
+            <div className="photo">
+              <img src="/img/page-joseph.webp" alt="A coloring page from The Christmas Story: Mary and Joseph walking with a donkey and a lamb, as line art" width="734" height="956" loading="lazy" />
+              <span className="tag">Mary and Joseph on the road</span>
+            </div>
+            <div>
+              <h2 id="inside-h">A real story, drawn to be loved</h2>
+              <p>Our pictures are friendly and clear, with room for every color in the box. Younger children get bolder, simpler lines. Older children get more detail to work on.</p>
+              <p>Every story points back to Scripture, so families can open the Bible and read the verses for themselves.</p>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="ages">
-          <div className="wrap">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>Made for your child's age</p>
-              <h2 id="ages">Three bands to start.</h2>
-              <p className="sub">Pick the band that fits your child's age and reading level.</p>
-            </Reveal>
-            <Bands />
+        <section aria-labelledby="monthly-h">
+          <div className="wrap monthly">
+            <div>
+              <span className="ribbon">Coming in 2027</span>
+              <h2 id="monthly-h">A new story every month</h2>
+              <p className="desc">Our monthly books are on the way: one Bible story or parable each month, matched to your child's age, mailed to your door.</p>
+              <a className="btn" href="#waitlist">Join the waitlist</a>
+            </div>
+            <ul className="features">
+              <li><BookOpen aria-hidden="true" /><span><strong>A new book each month,</strong> written and drawn for ages 4–5, 6–8 or 9–11</span></li>
+              <li><Headphones aria-hidden="true" /><span><strong>A read-along app:</strong> scan the code in the book to hear the story and the verses</span></li>
+              <li><MessageCircleHeart aria-hidden="true" /><span><strong>A parent guide</strong> with questions and a prayer, like our Christmas guide</span></li>
+              <li><ShieldCheck aria-hidden="true" /><span><strong>Safe for kids:</strong> no ads, no tracking, and children never type anything in</span></li>
+            </ul>
           </div>
         </section>
 
-        <section className="alt" aria-labelledby="parents">
-          <div className="wrap two">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>For parents</p>
-              <h2 id="parents">Share the story, don't just hand it over.</h2>
-              <p className="sub">The app gives you simple ways to talk about each story, with questions that fit your child's age.</p>
-            </Reveal>
-            <Reveal>
-              <ul className="checks">
-                <li><MessageCircleHeart aria-hidden="true" /><span>Ideas for talking about the story together</span></li>
-                <li><BookOpen aria-hidden="true" /><span>The Bible verses behind every story</span></li>
-                <li><ShieldCheck aria-hidden="true" /><span>No child accounts and no child personal data</span></li>
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="waitlist" id="waitlist" aria-labelledby="wl">
-          <div className="wrap">
-            <Reveal>
-              <p className="eyebrow" style={{ color: "var(--sun)" }}>Be first to know</p>
-              <h2 id="wl">Join the waitlist.</h2>
-              <p className="sub">Monthly books are on the way. Leave your email and we'll tell you when it's time.</p>
-            </Reveal>
+        <Scallop color="var(--pink)" />
+        <section id="waitlist" className="band-pink" aria-labelledby="wl">
+          <div className="wrap wl">
+            <div className="sec-head">
+              <h2 id="wl">Join the waitlist</h2>
+              <p>Be the first to hear when new books and the monthly subscription are ready. One email when it's time, and you can unsubscribe anytime.</p>
+            </div>
             <Waitlist />
           </div>
         </section>
 
-        <section aria-labelledby="faq">
+        <section id="mission" className="mission" aria-labelledby="mission-h">
+          <div className="wrap">
+            <div className="crayons" aria-hidden="true"><i /><i /><i /></div>
+            <h2 id="mission-h">From crayons to crowns</h2>
+            <p>We make coloring books that help children know God's Word. It starts at home, one page at a time.</p>
+          </div>
+        </section>
+
+        <section className="faq" aria-labelledby="faq-h">
           <div className="wrap read">
-            <h2 id="faq" style={{ marginBottom: 24 }}>Questions</h2>
-            <details><summary>Where can I buy a book now?</summary><p>Our Advent coloring book, The Christmas Story, is on Amazon in two editions: <a href="https://www.amazon.com/dp/B0HSHJ8765" target="_blank" rel="noopener noreferrer">ages 5 to 8</a> and <a href="https://www.amazon.com/dp/B0HS651VSC" target="_blank" rel="noopener noreferrer">ages 9 to 11</a>. Monthly books are coming soon. Join the waitlist and we'll tell you when they're ready.</p></details>
-            <details><summary>How do I choose my child's band?</summary><p>Start with your child's age. If they read above or below their age, pick the band that fits their reading level.</p></details>
-            <details><summary>What does the app do?</summary><p>Scan the QR code in the book to hear the story read aloud, see the verses behind it, and get ideas for talking about it as a family.</p></details>
-            <details><summary>Is there a guide for the Advent book?</summary><p>Yes. Our free <a href="/christmas">Christmas Story family companion</a> has the Bible reading, a question to talk about and a short prayer for each of the 25 days and the 6 bonus pages, for both editions. No sign-up needed.</p></details>
+            <h2 id="faq-h">Questions</h2>
+            <details><summary>Where can I buy a book now?</summary><p>Our Advent coloring book, The Christmas Story, is on Amazon in two editions: <a href={AMAZON.young} target="_blank" rel="noopener noreferrer">ages 5 to 8</a> and <a href={AMAZON.older} target="_blank" rel="noopener noreferrer">ages 9 to 11</a>. Monthly books are coming in 2027. Join the waitlist and we'll tell you when they're ready.</p></details>
+            <details><summary>Is there a guide for the Advent book?</summary><p>Yes. Our free <a href="/christmas">Christmas Story family guide</a> has the Bible reading, a question to talk about and a short prayer for each of the 25 days and the 6 bonus pages, for both editions. No sign-up needed.</p></details>
+            <details><summary>How do I choose my child's edition?</summary><p>Start with your child's age. If they read above or below their age, pick the edition that fits their reading level.</p></details>
+            <details><summary>What will the app do?</summary><p>With our monthly books, a QR code in each book will open the story read aloud, the Bible verses behind it, and ideas for talking about it as a family. It runs in your phone's browser, so there's nothing to install.</p></details>
             <details><summary>Do you collect my child's information?</summary><p>No. The waitlist is for parents and asks only for an email address and an age band.</p></details>
             <details><summary>Who makes Palette &amp; Promise?</summary><p>Palette &amp; Promise is a project of BroCo Apps LLC.</p></details>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
-          <p><a href="/christmas">The Christmas Story family guide</a> · <a href="/#waitlist">Join the waitlist</a></p>
-          <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

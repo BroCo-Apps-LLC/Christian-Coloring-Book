@@ -20,8 +20,8 @@ export type Day = {
 export const days: Day[] = [
   { id: "day-1", n: 1, title: "The Angel Visits Mary", refs: "Luke 1:26–38",
     promise: "Isaiah 7:14 comes true in Luke 1:26–35.",
-    young: "The angel told Mary, “Do not be afraid.” What helps you feel brave?",
-    older: "Mary said, “I am the Lord’s servant.” What does it look like to say yes to God before you understand everything?",
+    young: "The angel told Mary, “Fear not, Mary.” What helps you feel brave?",
+    older: "Mary said, “Behold the handmaid of the Lord.” A handmaid is a servant. What does it look like to say yes to God before you understand everything?",
     pray: "Thank You, God, that with You nothing is impossible. Help us say yes to You, like Mary did." },
   { id: "day-2", n: 2, title: "Joseph’s Dream", refs: "Matthew 1:18–21",
     young: "Joseph felt worried, and God sent help. Who can you talk to when you feel worried?",

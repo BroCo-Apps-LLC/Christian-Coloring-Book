@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BookOpen, MessageCircleHeart, HandHeart, Headphones } from "lucide-react";
+import { SiteHeader, SiteFooter } from "../components/Site";
 import { days, kjvLink, memoryVerse, type Day } from "./days";
 
 type Edition = "5-8" | "9-11";
@@ -75,32 +76,22 @@ export default function ChristmasPage() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <div className="top">
+      <SiteHeader />
+      <div className="hero page-hero xhero" id="top">
         <div className="wrap">
-          <nav className="nav" aria-label="Main">
-            <a className="logo" href="/" aria-label="Palette & Promise, home">
-              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" />
-            </a>
-            <a className="btn sun" href="/#waitlist">Join the waitlist</a>
-          </nav>
-          <header className="hero xhero">
             <div>
-              <p className="eyebrow" style={{ color: "var(--sun)" }}>Free family companion</p>
+              <p className="eyebrow">Free family companion</p>
               <h1>The Christmas Story, <em>day by day.</em></h1>
               <p className="lede">For families coloring <strong>The Christmas Story: An Advent Coloring Book</strong>. Each day has the Bible reading, a question to talk about, and a short prayer.</p>
-              <a className="btn sun" href={jump}>{today ? `Go to today: Day ${today}` : "Start with Day 1"}</a>
+              <a className="btn" href={jump}>{today ? `Go to today: Day ${today}` : "Start with Day 1"}</a>
               <p className="fine">{today ? "Started late? Pick any day below and catch up." : "Day 1 is December 1. Started late? Catch up any day."}</p>
             </div>
             <div className="paper xcover">
-              <img src="/img/cover-front.webp" alt="Cover of The Christmas Story: An Advent Coloring Book" width="690" height="900" />
+              <img src="/img/cover-5-8.webp" alt="Cover of The Christmas Story: An Advent Coloring Book" width="640" height="828" />
             </div>
-          </header>
-        </div>
-        <svg className="scallop" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="currentColor" d="M0 36V18c25 0 25-18 50-18s25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18V36z" />
-        </svg>
+          </div>
       </div>
+
 
       <main id="main">
         <section className="xhow" aria-labelledby="use">
@@ -151,10 +142,10 @@ export default function ChristmasPage() {
         <section className="waitlist" aria-labelledby="next">
           <div className="wrap two">
             <div>
-              <p className="eyebrow" style={{ color: "var(--sun)" }}>Coming with our monthly books</p>
+              <p className="eyebrow">Coming with our monthly books</p>
               <h2 id="next">Listen along in the app.</h2>
               <p className="sub">Starting with our monthly books in 2027, a QR code in each book opens the story read aloud, the Bible verses, and a parent guide like this one. No app to install, no child accounts.</p>
-              <p style={{ marginTop: 24 }}><a className="btn sun" href="/#waitlist">Join the waitlist</a></p>
+              <p style={{ marginTop: 24 }}><a className="btn" href="/#waitlist">Join the waitlist</a></p>
             </div>
             <ul className="checks xchecks">
               <li><Headphones aria-hidden="true" /><span>The story read aloud, page by page</span></li>
@@ -177,13 +168,7 @@ export default function ChristmasPage() {
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
-          <p><a href="/">Home</a> · <a href="/#waitlist">Join the waitlist</a></p>
-          <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
