@@ -74,12 +74,6 @@ export default function ChristmasPage() {
   const [edition, setEdition] = useState<Edition>(loadEdition);
   const today = todayDay();
 
-  useEffect(() => {
-    document.title = "The Christmas Story: Family Companion | Palette & Promise";
-    document.querySelector('meta[name="description"]')?.setAttribute("content",
-      "A free day-by-day guide for families using The Christmas Story: An Advent Coloring Book. Bible reading, a question to talk about and a short prayer for each day.");
-  }, []);
-
   /* A link like /christmas#day-7 arrives before the page is drawn, so scroll once it is. */
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
@@ -138,9 +132,10 @@ export default function ChristmasPage() {
           </div>
         </section>
 
-        <section className="alt xdays" aria-labelledby="advent">
+        <section className="alt xdays" id="printables" aria-labelledby="advent">
           <div className="wrap">
-            <h2 id="advent">25 days to Christmas</h2>
+            <h2 id="advent">25 free printable Advent coloring pages</h2>
+            <p className="sub">Download one Bible story coloring page for each day from December 1 to 25. The PDFs are designed for ages 3–4 and can be printed at home with no sign-up.</p>
             <nav className="daynav" aria-label="Jump to a day">
               {main.map((d) => (
                 <a key={d.id} href={`#${d.id}`} className={today === d.n ? "cur" : ""} aria-label={`Day ${d.n}: ${d.title}`}

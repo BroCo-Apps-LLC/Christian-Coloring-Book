@@ -127,6 +127,7 @@ export default function App() {
                       <a className="btn" href={AMAZON.older} target="_blank" rel="noopener noreferrer">Ages 9–11 on Amazon</a>
                     </div>
                     <p className="guide-link"><a href="/christmas">Free day-by-day family guide <span aria-hidden="true">→</span></a></p>
+                    <p className="guide-link"><a href="/christmas#printables">Free printable Advent coloring pages for ages 3–4</a></p>
                   </div>
                   <div className="pair">
                     <figure><img src="/img/cover-5-8.webp" alt="Ages 5 to 8 edition cover" width="640" height="828" loading="lazy" />Ages 5–8<br /><span>bold, simple lines</span></figure>
