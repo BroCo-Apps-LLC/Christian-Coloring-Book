@@ -291,3 +291,14 @@ section.waitlist { background: var(--lilac); }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+.coloring-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.coloring-links .btn {
+  font-size: 16px;
+  text-align: center;
+}
