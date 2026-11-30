@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BookOpen, Headphones, MessageCircleHeart, Truck, CalendarHeart, ShieldCheck, Gift, Church, Tablet, Check } from "lucide-react";
+import { SiteHeader, SiteFooter } from "../components/Site";
 
 /* DRAFT. Prices are Finance's proposals (Unit Economics Model v3/v5, Oct 2026) and are
    NOT approved by Dan yet. Change them here only. The store isn't open, so every
@@ -50,40 +51,30 @@ export default function SubscribePage() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <div className="top">
+      <SiteHeader />
+      <div className="hero page-hero shero" id="top">
         <div className="wrap">
-          <nav className="nav" aria-label="Main">
-            <a className="logo" href="/" aria-label="Palette & Promise, home">
-              <img src="/img/logo.webp" alt="Palette & Promise: from crayons to crowns" width="682" height="128" />
-            </a>
-            <a className="btn sun" href={SIGNUP}>Join the waitlist</a>
-          </nav>
-          <header className="hero shero">
             <div>
-              <p className="eyebrow" style={{ color: "var(--sun)" }}>The monthly subscription</p>
+              <p className="eyebrow">The monthly subscription</p>
               <h1>A Bible story to color, <em>every month.</em></h1>
               <p className="lede">Each month your child gets a new coloring book with one Bible story, written and drawn for their age. Scan the code inside to hear it read aloud and get ideas for talking about it together.</p>
               <div className="herobtns">
-                <a className="btn sun" href="#plans">See the plans</a>
-                <a className="btn ghost" href="#how">How it works</a>
+                <a className="btn" href="#plans">See the plans</a>
+                <a className="btn alt" href="#how">How it works</a>
               </div>
               <p className="fine">First books ship in spring 2027. US addresses only for now. Join the waitlist and we'll tell you when the store opens.</p>
             </div>
             <div className="paper xcover">
               <img src="/img/page-joseph-colored.webp" alt="A finished coloring page of Joseph and Mary walking with a donkey" width="734" height="956" />
             </div>
-          </header>
-        </div>
-        <svg className="scallop" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="currentColor" d="M0 36V18c25 0 25-18 50-18s25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18 25-18 50-18 25 18 50 18V36z" />
-        </svg>
+          </div>
       </div>
+
 
       <main id="main">
         <section aria-labelledby="inbox">
           <div className="wrap">
-            <p className="eyebrow" style={{ color: "var(--primary)" }}>In every box</p>
+            <p className="eyebrow">In every box</p>
             <h2 id="inbox">One story, one book, every month.</h2>
             <div className="feats">
               {[
@@ -100,13 +91,13 @@ export default function SubscribePage() {
 
         <section className="alt" id="plans" aria-labelledby="plansh">
           <div className="wrap">
-            <p className="eyebrow" style={{ color: "var(--primary)" }}>Plans</p>
+            <p className="eyebrow">Plans</p>
             <h2 id="plansh">Choose a plan for your family.</h2>
             <p className="sub">Prices are per child and include US shipping. Every age band costs the same.</p>
             <div className="tabs" role="radiogroup" aria-label="Plan type">
               {([["print", "Printed book + app"], ["digital", "Digital only"]] as [Kind, string][]).map(([k, label]) => (
                 <button key={k} type="button" role="radio" aria-checked={kind === k} className="tab"
-                  style={{ ["--c" as string]: "var(--navy)" }} onClick={() => setKind(k)}>{label}</button>
+                  style={{ ["--c" as string]: "var(--ink)" }} onClick={() => setKind(k)}>{label}</button>
               ))}
             </div>
 
@@ -155,7 +146,7 @@ export default function SubscribePage() {
 
         <section aria-labelledby="ages">
           <div className="wrap">
-            <p className="eyebrow" style={{ color: "var(--primary)" }}>Matched to your child</p>
+            <p className="eyebrow">Matched to your child</p>
             <h2 id="ages">Three age bands to start.</h2>
             <p className="sub">We pick the band from your child's birth month and year. You can move them up or down if their reading level fits a different band.</p>
             <div className="bandrow">
@@ -175,7 +166,7 @@ export default function SubscribePage() {
 
         <section className="alt" id="how" aria-labelledby="howh">
           <div className="wrap">
-            <p className="eyebrow" style={{ color: "var(--primary)" }}>How it works</p>
+            <p className="eyebrow">How it works</p>
             <h2 id="howh">Set up once. A new story arrives every month.</h2>
             <ol className="steps">
               <li className="step"><h3>Create your family account</h3><p>A parent signs up with an email address and password, and adds the birth month and year of each child. That's all we ask about your children.</p></li>
@@ -206,7 +197,7 @@ export default function SubscribePage() {
         <section className="alt" aria-labelledby="promises">
           <div className="wrap two">
             <div>
-              <p className="eyebrow" style={{ color: "var(--primary)" }}>Our promises to parents</p>
+              <p className="eyebrow">Our promises to parents</p>
               <h2 id="promises">Honest, simple and safe.</h2>
             </div>
             <ul className="checks">
@@ -233,21 +224,15 @@ export default function SubscribePage() {
 
         <section className="waitlist" aria-labelledby="ready">
           <div className="wrap">
-            <p className="eyebrow" style={{ color: "var(--sun)" }}>The store opens soon</p>
+            <p className="eyebrow">The store opens soon</p>
             <h2 id="ready">Be first in line.</h2>
             <p className="sub">Join the waitlist for founding-family pricing and an email the day the store opens.</p>
-            <p style={{ marginTop: 24 }}><a className="btn sun" href={SIGNUP}>Join the waitlist</a></p>
+            <p style={{ marginTop: 24 }}><a className="btn" href={SIGNUP}>Join the waitlist</a></p>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <p><strong>Palette &amp; Promise: from crayons to crowns.</strong></p>
-          <p><a href="/">Home</a> · <a href="/christmas">The Christmas Story family guide</a> · <a href={SIGNUP}>Join the waitlist</a></p>
-          <p>A BroCo Apps LLC project. Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
