@@ -47,6 +47,11 @@ export function SiteFooter() {
             <a href="/christmas">Christmas family guide</a>
             <a href="/#waitlist">Join the waitlist</a>
           </p>
+          <p className="foot-links">
+            <span>Follow us on</span>
+            <a href="https://www.facebook.com/profile.php?id=61596903809347">Facebook</a>
+            <a href="https://www.instagram.com/paletteandpromise/">Instagram</a>
+          </p>
           <p>Palette &amp; Promise: from crayons to crowns. A BroCo Apps LLC project.</p>
           <p>Questions? <a href="mailto:info@broco-apps.com">info@broco-apps.com</a></p>
         </div>
