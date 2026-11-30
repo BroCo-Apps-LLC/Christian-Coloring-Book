@@ -1,9 +1,5 @@
 {
   "framework": "vite",
-  "rewrites": [
-    { "source": "/christmas", "destination": "/index.html" },
-    { "source": "/christmas/", "destination": "/index.html" },
-    { "source": "/subscribe", "destination": "/index.html" },
-    { "source": "/subscribe/", "destination": "/index.html" }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }
