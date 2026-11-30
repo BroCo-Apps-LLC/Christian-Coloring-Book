@@ -18,6 +18,29 @@ function loadEdition(): Edition {
   try { return localStorage.getItem("pp-advent-edition") === "9-11" ? "9-11" : "5-8"; } catch { return "5-8"; }
 }
 
+function ColoringPageLinks({ day }: { day: Day }) {
+  const path = `/advent-coloring/ages-3-4/day-${String(day.n).padStart(2, "0")}`;
+  const site = "https://paletteandpromise.com";
+  const pin = new URL("https://www.pinterest.com/pin/create/button/");
+  pin.search = new URLSearchParams({
+    url: `${site}/christmas#${day.id}`,
+    media: `${site}${path}.png`,
+    description: `${day.title} · Free Advent coloring page for ages 3–4 · Palette & Promise`,
+  }).toString();
+
+  return (
+    <div className="coloring-links">
+      <a className="btn" href={`${path}.pdf`} download={`palette-and-promise-day-${day.n}-ages-3-4.pdf`}>
+        Download coloring page (ages 3–4)
+      </a>
+      <a className="btn outline" href={pin.href} target="_blank" rel="noopener noreferrer"
+        aria-label={`Save Day ${day.n} coloring page for ages 3–4 to Pinterest`}>
+        Save to Pinterest
+      </a>
+    </div>
+  );
+}
+
 function DayCard({ d, edition, isToday }: { d: Day; edition: Edition; isToday: boolean }) {
   const label = d.bonus ? `Bonus page ${d.n}` : `Day ${d.n} · December ${d.n}`;
   return (
@@ -42,6 +65,7 @@ function DayCard({ d, edition, isToday }: { d: Day; edition: Edition; isToday: b
           <p><strong>Pray together:</strong> {d.pray}</p>
         </div>
       </div>
+      {!d.bonus && <ColoringPageLinks day={d} />}
     </article>
   );
 }
